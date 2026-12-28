@@ -6,7 +6,7 @@
 
 This repository is a complete, exam-oriented study pack: a readable tutorial for every module of the syllabus, worked numericals with step-by-step solutions, practice questions with answers, and past university papers solved in full. Every numerical answer has been recomputed and checked by computer.
 
-**Easiest way to study:** open the study website at **https://tec4tric.github.io/Data-Mining-Lecture-Notes/** (same content, with a unit menu, rendered formulas and answers you can open one at a time). To read it offline, download [`docs/index.html`](docs/index.html) and open it in a browser.
+**Easiest way to study:** open the study website at **https://tec4tric.github.io/Data-Mining-Lecture-Notes/** (same content, with a unit menu, rendered formulas, step-by-step animations of the algorithms and answers you can open one at a time). To read it offline, download [`docs/index.html`](docs/index.html) and open it in a browser.
 
 ---
 

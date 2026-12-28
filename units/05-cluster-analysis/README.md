@@ -78,6 +78,8 @@ New centroids: c1 = (2, 10); c2 = mean of A3, B1, B2, B3, C2 = **(6, 6)**; c3 = 
 **Iteration 4:** no point changes cluster → **converged**.
 Final: **C1 = {A1, B1, C2}, C2 = {A3, B2, B3}, C3 = {A2, C1}**, SSE = 14.33.
 
+<!-- fig:kmeans -->
+
 ### k-medoids and PAM
 
 A **medoid** is the most centrally located *actual object* of a cluster. Using medoids instead of means makes the method **robust to outliers** and usable with any dissimilarity.
@@ -165,6 +167,8 @@ height
 - **CURE:** represents each cluster by a fixed number of **well-scattered points shrunk** towards the centroid; finds non-spherical clusters and is robust to outliers.
 - **CHAMELEON:** merges clusters using dynamic modelling of relative interconnectivity and closeness.
 
+<!-- fig:dendro -->
+
 #### Worked example 5.4 — BIRCH clustering feature
 
 Points (3,4), (2,6), (4,5), (4,7), (3,8): N = 5, LS = (16, 30), SS = 9+16+4+36+16+25+16+49+9+64 = **244**.
@@ -198,6 +202,8 @@ P1(1,1), P2(2,1), P3(1,2), P4(2,2), P5(3,3), P6(8,8), P7(8,9), P8(9,8), P9(6,6),
 | P9 | {P9} | 1 | **noise** |
 
 Clusters: **{P1, P2, P3, P4, P5, P10}** and **{P6, P7, P8}**; P9 is noise. (d(P5,P10) = √2 = 1.41 ≤ 2; d(P9,P10) = √8 = 2.83 > 2.)
+
+<!-- fig:dbscan -->
 
 ## 5.6 Grid-based clustering — STING
 

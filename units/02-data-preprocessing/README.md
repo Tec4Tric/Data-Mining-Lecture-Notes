@@ -73,6 +73,8 @@ Salaries (₹ thousand) of 12 employees, already sorted: 30, 36, 47, 50, 52, 52,
 
 Five-number summary: **30, 48.5, 54, 66.5, 110**.
 
+<!-- fig:boxplot -->
+
 ## 2.4 Data cleaning
 
 **Missing values** — options, from simplest to best:
@@ -101,6 +103,8 @@ Sorted prices: 4, 8, 15, 21, 21, 24, 25, 28, 34.
 *Boundary rule:* each value is replaced by the nearer of the bin's min and max (8 is closer to 4 than to 15, so 8 → 4).
 
 **Equal-width** binning with 3 bins: width $= (34-4)/3 = 10$, ranges [4,14), [14,24), [24,34] → {4, 8}, {15, 21, 21}, {24, 25, 28, 34}. Equal-width is simple but sensitive to outliers; equal-frequency gives balanced bins.
+
+<!-- fig:binning -->
 
 ## 2.5 Data integration
 
@@ -168,6 +172,8 @@ x = 200, 300, 400, 600, 1000. Mean = 500. Population SD = √80000 = 282.84; sam
 | 1000 | 1 | 1.768 | 1.581 |
 
 Decimal scaling of −986, 917, 45, −120: max |v| = 986 → j = 3 → −0.986, 0.917, 0.045, −0.12.
+
+<!-- fig:normalise -->
 
 ## 2.7 Data reduction
 

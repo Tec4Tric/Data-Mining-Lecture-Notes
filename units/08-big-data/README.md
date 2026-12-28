@@ -63,6 +63,8 @@ A 1000 MB file, block size 128 MB, replication 3:
 - Block replicas stored = 8 × 3 = **24**.
 - Raw disk used = 1000 × 3 = **3000 MB** (the last block occupies only 104 MB, not 128 MB).
 
+<!-- fig:hdfs -->
+
 ## 8.4 MapReduce — distributed processing
 
 A programming model for processing large data in parallel:
@@ -98,6 +100,8 @@ def reduce_fn(word, counts):
 ```
 
 Fault tolerance: if a map or reduce task fails, it is simply re-run on another node (tasks are deterministic and input is replicated in HDFS).
+
+<!-- fig:mapreduce -->
 
 ## 8.5 YARN — resource management
 

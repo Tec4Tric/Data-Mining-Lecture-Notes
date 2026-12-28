@@ -50,6 +50,8 @@ Training: (1,1) A, (2,1) A, (1,3) A, (5,4) B, (6,5) B, (4,6) B. Query q = (3.2, 
 
 3 nearest: A, A, B → **class A**.
 
+<!-- fig:knn -->
+
 ## 4.3 Naïve Bayes classifier
 
 Bayes' theorem: $P(C_i \mid X) = \dfrac{P(X \mid C_i)\,P(C_i)}{P(X)}$. Choose the class with the largest **posterior**. Since $P(X)$ is the same for every class, maximise $P(X \mid C_i)\,P(C_i)$.
@@ -128,6 +130,8 @@ $$\text{SplitInfo}_A(D) = -\sum_{j=1}^{v} \frac{|D_j|}{|D|}\log_2\frac{|D_j|}{|D
 
 $$\text{Gini}(D) = 1 - \sum_i p_i^2, \qquad \text{Gini}_A(D) = \sum_j \frac{|D_j|}{|D|}\text{Gini}(D_j)$$
 
+<!-- fig:entropy -->
+
 ### Worked example 4.4 — ID3 on the weather data
 
 $$\text{Info}(D) = -\tfrac{9}{14}\log_2\tfrac{9}{14} - \tfrac{5}{14}\log_2\tfrac{5}{14} = 0.940$$
@@ -162,6 +166,8 @@ flowchart TD
 ```
 
 Rules from the tree: IF Outlook = Sunny AND Humidity = High THEN No; IF Outlook = Overcast THEN Yes; IF Outlook = Rain AND Wind = Weak THEN Yes; etc.
+
+<!-- fig:idtree -->
 
 ### Overfitting and pruning
 
@@ -203,6 +209,8 @@ $3w_1 + b = +1$ and $1\cdot w_1 + b = -1$ → $w_1 = 1$, $b = -2$.
 Hyperplane: $x_1 - 2 = 0$, i.e. **x₁ = 2**. Margin $= 2/\lVert w\rVert = 2$. All 8 tuples satisfy $y_i(w\cdot x_i + b) \ge 1$ (checked in code).
 Classify (4, 5): $4 - 2 = 2 > 0$ → **+1**. Classify (0.5, 3): $0.5 - 2 = -1.5$ → **−1**.
 
+<!-- fig:svm -->
+
 ## 4.7 Rule-based classification
 
 Rules: **IF** condition (antecedent) **THEN** class (consequent), e.g. IF age = youth AND student = yes THEN buys_computer = yes.
@@ -238,6 +246,8 @@ $w_1 = 1269.6/358.9 = \mathbf{3.537}$, $w_0 = 55.4 - 3.537 \times 9.1 = \mathbf{
 > Some textbooks round $w_1$ to 3.5 first and get $w_0 = 23.6$ and a prediction of 58.6. Both are accepted if the working is shown; the unrounded values above are the exact least-squares answer.
 
 **Multiple linear regression:** $y = w_0 + w_1x_1 + \dots + w_nx_n$, solved by least squares (matrix form $w = (X^TX)^{-1}X^Ty$).
+
+<!-- fig:regression -->
 
 ## 4.9 Prediction: logistic regression
 

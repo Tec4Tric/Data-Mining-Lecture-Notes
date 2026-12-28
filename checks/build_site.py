@@ -10,7 +10,12 @@ import pathlib
 import re
 import unicodedata
 
+import sys
+
 import markdown
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import figures  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "index.html"
@@ -77,6 +82,7 @@ def blank_before_lists(text):
 def md2html(text, prefix):
     """Markdown -> HTML with maths kept intact for KaTeX."""
     text = blank_before_lists(text)
+    text = re.sub(r"^<!-- fig:(\w+) -->$", lambda m: f"\n\nFIGX{m.group(1)}X\n\n", text, flags=re.M)
     store = []
 
     def keep(m):
@@ -94,6 +100,7 @@ def md2html(text, prefix):
     out = re.sub(r"MATHX(\d+)X", lambda m: html.escape(store[int(m.group(1))], quote=False), out)
     out = re.sub(r'<pre><code class="language-mermaid">(.*?)</code></pre>',
                  r'<div class="mermaid">\1</div>', out, flags=re.S)
+    out = re.sub(r"<p>FIGX(\w+)X</p>", lambda m: figures.figure_html(m.group(1)), out)
     out = re.sub(r"<table>", '<div class="scroll"><table>', out)
     out = re.sub(r"</table>", "</table></div>", out)
     return out
@@ -209,7 +216,7 @@ def build():
         sections.append(f'<section id="{key}" data-kind="{html.escape(kind)}" hidden>{tabs}<article>{body}</article>{prev_next}</section>')
     unit_links = "".join(f'<a href="#u{i}" data-u="{i}"><span>{i}</span>{t}</a>' for i, (_, t) in enumerate(UNITS, 1))
     pyq_links = "".join(f'<a href="#{k}">{t}</a>' for _, k, t in PYQ)
-    page = TEMPLATE.replace("%%SECTIONS%%", "\n".join(sections)).replace("%%UNITS%%", unit_links).replace("%%PYQ%%", pyq_links)
+    page = TEMPLATE.replace("%%SECTIONS%%", "\n".join(sections)).replace("%%UNITS%%", unit_links).replace("%%PYQ%%", pyq_links).replace("%%FIGCSS%%", (ROOT / "checks" / "figures.css").read_text(encoding="utf-8"))
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
     print("wrote", OUT, round(len(page) / 1024), "KB,", len(DOCS), "documents")

@@ -88,6 +88,7 @@ nav.pn a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
 }
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 7px}.plan div{grid-template-columns:90px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+%%FIGCSS%%
 </style>
 </head>
 <body>
@@ -236,6 +237,31 @@ nav.pn a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
   paint();
   route();
 }
+</script>
+<script>
+document.querySelectorAll('.viz').forEach(function (f) {
+  var fr = [].slice.call(f.querySelectorAll('.vf'));
+  if (fr.length < 2) return;
+  var i = 0, t = null;
+  var st = f.querySelector('.vstep'), prev = f.querySelector('[data-a=prev]'),
+      next = f.querySelector('[data-a=next]'), play = f.querySelector('[data-a=play]');
+  function show(k) {
+    i = Math.max(0, Math.min(fr.length - 1, k));
+    fr.forEach(function (e, j) { e.hidden = j !== i; });
+    st.textContent = (i + 1) + ' / ' + fr.length;
+    prev.disabled = i === 0; next.disabled = i === fr.length - 1;
+  }
+  function stop() { if (t) clearInterval(t); t = null; play.textContent = 'Play'; }
+  prev.onclick = function () { stop(); show(i - 1); };
+  next.onclick = function () { stop(); show(i + 1); };
+  play.onclick = function () {
+    if (t) { stop(); return; }
+    if (i === fr.length - 1) show(0);
+    play.textContent = 'Pause';
+    t = setInterval(function () { if (i >= fr.length - 1 || f.closest('[hidden]')) { stop(); return; } show(i + 1); }, 2600);
+  };
+  show(0);
+});
 </script>
 </body>
 </html>

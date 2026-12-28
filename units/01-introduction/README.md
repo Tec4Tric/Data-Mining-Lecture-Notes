@@ -174,6 +174,8 @@ item(item_key, name,     |          branch(branch_key, name, type)
 
 **Star is more popular** because queries are simpler and faster (fewer joins). Snowflake is used when dimension tables are very large.
 
+<!-- fig:schema -->
+
 ## 1.9 OLAP operations
 
 | Operation | What it does | Example |
@@ -194,6 +196,8 @@ $$\text{Total cuboids} = \prod_{i=1}^{n} (L_i + 1)$$
 
 Time has 4 levels (day, month, quarter, year), item 2, location 3: $(4+1)(2+1)(3+1) = 60$ cuboids.
 
+<!-- fig:lattice -->
+
 ### Worked example 1.2 — OLAP on a tiny cube
 
 Sales (₹ thousand) for quarters Q1–Q2, cities Kolkata, Durgapur and items Phone, TV:
@@ -211,6 +215,8 @@ Sales (₹ thousand) for quarters Q1–Q2, cities Kolkata, Durgapur and items Ph
 Every number here was recomputed and checked by computer.
 
 **Exam-style question (WBUT 2010):** "Starting with base cuboid [day, item, branch], which OLAP operations list the total sales of each branch in 2008?" → *Roll-up* time from day to year, *slice* year = 2008, and *roll-up* (remove) the item dimension, leaving sales by branch.
+
+<!-- fig:olap -->
 
 ---
 

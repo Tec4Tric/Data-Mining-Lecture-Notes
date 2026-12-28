@@ -92,6 +92,8 @@ $L_2$ = {I1,I2}, {I1,I3}, {I1,I5}, {I2,I3}, {I2,I4}, {I2,I5}.
 
 **Limitations of Apriori:** many database scans (one per level); huge candidate sets (10⁴ frequent 1-itemsets → about 5 × 10⁷ candidate 2-itemsets); costly support counting. Improvements: hashing (DHP), transaction reduction, partitioning, sampling, dynamic itemset counting (DIC), and FP-growth.
 
+<!-- fig:apriori -->
+
 ## 3.3 FP-growth (Frequent-Pattern tree)
 
 Mines frequent itemsets **without candidate generation**, using **two database scans**.
@@ -130,6 +132,8 @@ null
 The result is exactly the same 13 frequent itemsets as Apriori (the script checks this).
 
 **FP-growth vs Apriori:** no candidate generation, only 2 scans, compressed tree in memory, divide-and-conquer. Disadvantage: the tree may not fit in memory for very large, sparse data.
+
+<!-- fig:fptree -->
 
 ## 3.4 Direct Hashing and Pruning (DHP)
 
@@ -185,6 +189,8 @@ A function *d* is a **metric** if, for all points x, y, z:
 ### Worked example 3.5
 
 x = (1, 2), y = (3, 5): Euclidean $= \sqrt{4 + 9} = \sqrt{13} = \mathbf{3.606}$; Manhattan $= 2 + 3 = \mathbf{5}$; Minkowski (p = 3) $= (8 + 27)^{1/3} = \mathbf{3.271}$; Chebyshev $= \max(2, 3) = \mathbf{3}$. Note $L_\infty \le L_3 \le L_2 \le L_1$.
+
+<!-- fig:distance -->
 
 ### Worked example 3.6 — binary vectors
 

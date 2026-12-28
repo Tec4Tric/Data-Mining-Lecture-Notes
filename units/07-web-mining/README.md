@@ -83,6 +83,8 @@ Ranking: **C > A > B > D**. The values sum to 1. (Iteration 1, for A: $0.0375 + 
 
 In the un-normalised form the converged values are A = 1.490, B = 0.783, C = 1.577, D = 0.15 (four times the above).
 
+<!-- fig:pagerank -->
+
 ### Worked example 7.2 — HITS on the same graph
 
 Start with all hub and authority scores = 1; each step: authority update, normalise to unit length, hub update, normalise.

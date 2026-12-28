@@ -72,6 +72,8 @@ Quarterly sales (t = 1..8): 12, 15, 14, 18, 20, 19, 23, 26.
 **Least-squares line:** $\bar t = 4.5$, $\bar y = 18.375$, $\sum (t-\bar t)(y-\bar y) = 77.5$, $\sum (t-\bar t)^2 = 42$.
 $b = 77.5/42 = \mathbf{1.845}$, $a = 18.375 - 1.845 \times 4.5 = \mathbf{10.071}$ → **y = 10.07 + 1.85t**. Forecast for t = 9: **26.68**.
 
+<!-- fig:trend -->
+
 ### Worked example 6.3 — periodicity by autocorrelation
 
 Series 10, 20, 30, 10, 20, 30, … (12 values). Autocorrelation at lag k:
@@ -79,6 +81,8 @@ Series 10, 20, 30, 10, 20, 30, … (12 values). Autocorrelation at lag k:
 $$r_k = \frac{\sum_{i}(y_i - \bar y)(y_{i+k} - \bar y)}{\sum_i (y_i - \bar y)^2}$$
 
 r₁ = −0.375, r₂ = −0.5, **r₃ = 0.75**, r₄ = −0.25 → the peak at lag 3 shows the **period is 3**.
+
+<!-- fig:acf -->
 
 ## 6.3 Mining data streams
 
@@ -150,6 +154,8 @@ Edges: A–B, A–C, B–C, C–D, D–E, D–F, E–F (two triangles joined by 
 
 Betweenness of C: every shortest path from {A, B} to {D, E, F} (2 × 3 = 6 pairs) passes through C. Closeness of C: distances to A, B, D, E, F = 1, 1, 1, 2, 2 → 5/7 = 0.714. Density = 14/30 = **0.467**.
 C and D are the brokers: removing the edge C–D splits the network into two communities.
+
+<!-- fig:sna -->
 
 ---
 
