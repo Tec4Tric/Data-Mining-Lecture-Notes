@@ -18,6 +18,7 @@ The old papers lean more on data warehousing; CS505 puts more weight on mining a
 
 | Paper | Year | Completeness | Numericals | Solutions |
 |---|---|---|---|---|
+| **MAKAUT PEC-IT602B (CSE/IT, Sem 6) — current code** | 2024 | full paper; marks per question not visible, 3 items damaged in the source | none (all theory) | [2024_MAKAUT_PEC-IT602B.md](2024_MAKAUT_PEC-IT602B.md) |
 | WBUT CS-704C (CSE, Sem 7) | 2013-14 | full paper | Apriori (Q9b) | [2013-14_WBUT_CS-704C.md](2013-14_WBUT_CS-704C.md) |
 | WBUT IT-704C (IT, Sem 7) | 2013-14 | only MCQs i–iii readable | — | end of [2013-14_WBUT_CS-704C.md](2013-14_WBUT_CS-704C.md#companion-paper-wbut-it-704c-2013-14-it-branch--group-a-items-iiii-only) |
 | GCECT PE(IT)701A *(autonomous college under MAKAUT; college paper, not university)* | 2016-17 | full paper (MCQ options not readable) | Apriori 10×8, k-medoids, binning, k-means, multi-feature cube | [2016-17_GCECT_PE-IT-701A.md](2016-17_GCECT_PE-IT-701A.md) |
@@ -26,7 +27,7 @@ The old papers lean more on data warehousing; CS505 puts more weight on mining a
 | WBUT IT-802A | 2010 | partial | — | [2009-2011_WBUT_IT-802A.md](2009-2011_WBUT_IT-802A.md#b-it-802a-2010) |
 | WBUT IT-802A | April 2009 | partial | — | [2009-2011_WBUT_IT-802A.md](2009-2011_WBUT_IT-802A.md#a-it-802a-april-2009) |
 
-**Count:** 7 papers — 6 university (WBUT/MAKAUT) papers and 1 MAKAUT-affiliated college paper. 2 are complete, 5 are partial.
+**Count:** 8 papers — 7 university (WBUT/MAKAUT) papers and 1 MAKAUT-affiliated college paper. 3 are complete, 5 are partial.
 
 ### Errors found in the printed papers
 
@@ -36,10 +37,11 @@ The old papers lean more on data warehousing; CS505 puts more weight on mining a
 
 ### Not included — please add if you have them
 
-Recent **PEC-IT602B** papers (2022-23, 2023-24 and later) are listed on makaut.com and paper.erudition.co.in, but those sites do not allow automated reading, so they could not be checked here. If you have these PDFs, add them to this folder and solve them in the same format (the answer-checking scripts in the `checks/` folder can be reused).
+The **PEC-IT602B 2024** paper is now included (from a Studocu upload). Other **PEC-IT602B** papers (2022, 2023 and later) are listed on makaut.com and paper.erudition.co.in, but those sites do not allow automated reading, and no other public copy could be found (searched on 28 Dec 2026: Studocu, Scribd, askfilo, mywbut, Google). If you have these PDFs, add them to this folder and solve them in the same format (the answer-checking scripts in the `checks/` folder can be reused).
 
 ## Sources
 
+- MAKAUT PEC-IT602B 2024: <https://www.studocu.com/in/document/siliguri-institute-of-technology/btech-computer-science/btech-cse-it-6th-sem-data-warehousing-data-mining-pec-it602b-2024-exam/128525247>
 - WBUT CS-704C 2013-14: <https://bengalstudents.com/sites/default/files/2017-11/user8918/blog_entry_attachments/%5BCS-704C%5D%20DATA%20WAREHOUSING%20AND%20DATA%20MINING%5B2013-14%5D.pdf>
 - WBUT IT-704C 2013-14: <https://www.bengalstudents.com/content/questionpapercontent/wbut-2013-data-warehousing-and-0>
 - GCECT PE(IT)701A 2016-17: <https://www.gcect.ac.in/download/previous-question-papers/2016-PE(IT)701A-Data-warehouse-Data-Mining.pdf>

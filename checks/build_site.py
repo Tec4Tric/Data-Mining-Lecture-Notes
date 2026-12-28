@@ -32,6 +32,7 @@ UNITS = [
 ]
 PYQ = [
     ("README.md", "pyq", "Past papers: index"),
+    ("2024_MAKAUT_PEC-IT602B.md", "pyq-2024", "MAKAUT PEC-IT602B, 2024"),
     ("2013-14_WBUT_CS-704C.md", "pyq-2013", "WBUT CS-704C, 2013-14"),
     ("2016-17_GCECT_PE-IT-701A.md", "pyq-2016", "GCECT PE(IT)701A, 2016-17"),
     ("2011_WBUT_IT_DWDM.md", "pyq-2011", "WBUT IT DWDM, 2011"),

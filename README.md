@@ -37,7 +37,7 @@ Each tutorial has: syllabus line → concepts → formulas → worked examples �
 
 ## 📝 Past papers
 
-[pyq/README.md](pyq/README.md) lists **7 past papers** (6 WBUT/MAKAUT university papers from 2009–2014 and 1 MAKAUT-affiliated college paper from 2016-17) with full solutions, their sources, and the printing errors we found. Questions labelled **[PYQ]** inside the units come from these papers; everything else is practice.
+[pyq/README.md](pyq/README.md) lists **8 past papers** (7 WBUT/MAKAUT university papers, including the current-code **PEC-IT602B 2024** paper, and 1 MAKAUT-affiliated college paper from 2016-17) with full solutions, their sources, and the printing errors we found. Questions labelled **[PYQ]** inside the units come from these papers; everything else is practice.
 
 ## 📖 Reference books (from the syllabus)
 
