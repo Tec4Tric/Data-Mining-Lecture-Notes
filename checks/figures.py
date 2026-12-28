@@ -16,6 +16,7 @@ import html
 import importlib
 import io
 import math
+import re
 import sys
 from collections import Counter
 from fractions import Fraction
@@ -90,6 +91,7 @@ class S:
         return self.text(x, y + 4.5, label, tc, size=size)
 
     def svg(self, label):
+        label = re.sub(r"<[^>]+>", "", label)
         return (f'<svg viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{E(label)}">'
                 + "".join(self.p) + "</svg>")
 
@@ -490,6 +492,9 @@ def fig_fptree():
                    + ("It shares a prefix with an earlier path, so those counts go up by 1" if len(new) < len(path) else "It starts a new branch from the root")
                    + (f" and {len(new)} new node{'s are' if len(new) > 1 else ' is'} added." if new and len(new) < len(path) else "."))
         else:
+            s.text(10, 150, "F-list (scan 1)", "t c0", a="start", bold=True)
+            for j, it in enumerate(flist):
+                s.node(40 + j * 72, 182, f"{it}: {sum(it in t for t in T9)}", "hi", w=60)
             cap = "Scan 1 gave the F-list I2:7, I1:6, I3:6, I4:2, I5:2. Scan 2 inserts each transaction, sorted in F-list order, as a path from the root."
         if step == len(ordered):
             cap += " This is the finished FP-tree: 13 frequent itemsets can now be mined from it without generating candidates."
