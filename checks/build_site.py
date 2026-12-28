@@ -58,8 +58,25 @@ def gh_slug(text):
 MATH = re.compile(r"\$\$.+?\$\$|\$[^\s$][^$\n]*?\$", re.S)
 
 
+LIST_LINE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+")
+
+
+def blank_before_lists(text):
+    """GitHub starts a list right after a paragraph line; python-markdown needs a blank line."""
+    out, fence = [], False
+    for line in text.split("\n"):
+        if line.lstrip().startswith("```"):
+            fence = not fence
+        elif (not fence and LIST_LINE.match(line) and out and out[-1].strip()
+              and not LIST_LINE.match(out[-1]) and not out[-1].startswith((" ", "\t", "|", ">"))):
+            out.append("")
+        out.append(line)
+    return "\n".join(out)
+
+
 def md2html(text, prefix):
     """Markdown -> HTML with maths kept intact for KaTeX."""
+    text = blank_before_lists(text)
     store = []
 
     def keep(m):

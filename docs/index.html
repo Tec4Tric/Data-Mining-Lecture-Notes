@@ -615,8 +615,10 @@ item(item_key, name,     |          branch(branch_key, name, type)
 </tr>
 </tbody>
 </table></div>
-<p>For a large enterprise warehouse ROLAP is more appropriate (scalability); for small, dense, frequently queried summaries MOLAP is better.
-- Top-down (Inmon): build the enterprise warehouse first, then derive marts — consistent but slow and costly. Bottom-up (Kimball): build data marts first and integrate them — quick returns, risk of inconsistency. A practical choice is a hybrid: plan enterprise-wide, deliver mart by mart.</p></div></details>
+<p>For a large enterprise warehouse ROLAP is more appropriate (scalability); for small, dense, frequently queried summaries MOLAP is better.</p>
+<ul>
+<li>Top-down (Inmon): build the enterprise warehouse first, then derive marts — consistent but slow and costly. Bottom-up (Kimball): build data marts first and integrate them — quick returns, risk of inconsistency. A practical choice is a hybrid: plan enterprise-wide, deliver mart by mart.</li>
+</ul></div></details>
 <p class="q"><strong>Q4 [PYQ GCECT 2016-17] Star schema design for a sales fact table; factless tables; attribute hierarchy; star vs snowflake.</strong></p><details><summary>Show answer</summary><div><ul>
 <li>Sales star schema with dimensions location, time, product, person (salesperson); measures units_sold, amount.</li>
 <li>Factless fact table: no measures, only foreign keys, e.g. <code>PROMOTION_COVERAGE(product_key, store_key, time_key, promo_key)</code> recording which products were on promotion.</li>
@@ -778,17 +780,21 @@ item(item_key, name,     |          branch(branch_key, name, type)
 </table></div>
 <p>Five-number summary: <strong>30, 48.5, 54, 66.5, 110</strong>.</p>
 <h2 id="u2-24-data-cleaning">2.4 Data cleaning</h2>
-<p><strong>Missing values</strong> — options, from simplest to best:
-1. Ignore the tuple (only if many attributes are missing or the class label is missing).
-2. Fill manually (slow).
-3. Use a global constant ("Unknown") — may create a false pattern.
-4. Use the attribute mean (or median for skewed data).
-5. Use the mean/median of the <strong>same class</strong>.
-6. Use the <strong>most probable value</strong> (regression, Bayesian inference, decision tree) — most popular and accurate.</p>
-<p><strong>Noisy data</strong> — smoothing techniques:
-- <strong>Binning:</strong> sort, partition into bins, then smooth by bin means, bin medians or bin boundaries.
-- <strong>Regression:</strong> fit a function and replace values by the fitted values.
-- <strong>Outlier analysis / clustering:</strong> values outside clusters are flagged.</p>
+<p><strong>Missing values</strong> — options, from simplest to best:</p>
+<ol>
+<li>Ignore the tuple (only if many attributes are missing or the class label is missing).</li>
+<li>Fill manually (slow).</li>
+<li>Use a global constant ("Unknown") — may create a false pattern.</li>
+<li>Use the attribute mean (or median for skewed data).</li>
+<li>Use the mean/median of the <strong>same class</strong>.</li>
+<li>Use the <strong>most probable value</strong> (regression, Bayesian inference, decision tree) — most popular and accurate.</li>
+</ol>
+<p><strong>Noisy data</strong> — smoothing techniques:</p>
+<ul>
+<li><strong>Binning:</strong> sort, partition into bins, then smooth by bin means, bin medians or bin boundaries.</li>
+<li><strong>Regression:</strong> fit a function and replace values by the fitted values.</li>
+<li><strong>Outlier analysis / clustering:</strong> values outside clusters are flagged.</li>
+</ul>
 <h3 id="u2-worked-example-22--binning-equal-frequency-bins-of-depth-3">Worked example 2.2 — binning (equal-frequency bins of depth 3)</h3>
 <p>Sorted prices: 4, 8, 15, 21, 21, 24, 25, 28, 34.</p>
 <div class="scroll"><table>
@@ -828,11 +834,13 @@ item(item_key, name,     |          branch(branch_key, name, type)
 <p><em>Boundary rule:</em> each value is replaced by the nearer of the bin's min and max (8 is closer to 4 than to 15, so 8 → 4).</p>
 <p><strong>Equal-width</strong> binning with 3 bins: width $= (34-4)/3 = 10$, ranges [4,14), [14,24), [24,34] → {4, 8}, {15, 21, 21}, {24, 25, 28, 34}. Equal-width is simple but sensitive to outliers; equal-frequency gives balanced bins.</p>
 <h2 id="u2-25-data-integration">2.5 Data integration</h2>
-<p>Combining data from several sources raises:
-- <strong>Schema integration / entity identification:</strong> is <code>cust_id</code> in one DB the same as <code>customer_no</code> in another? Use metadata.
-- <strong>Redundancy:</strong> an attribute may be derivable from another (annual revenue = 12 × monthly). Detect with <strong>correlation analysis</strong>.
-- <strong>Value conflicts:</strong> units (kg vs pound), scales, encodings.
-- <strong>Tuple duplication.</strong></p>
+<p>Combining data from several sources raises:</p>
+<ul>
+<li><strong>Schema integration / entity identification:</strong> is <code>cust_id</code> in one DB the same as <code>customer_no</code> in another? Use metadata.</li>
+<li><strong>Redundancy:</strong> an attribute may be derivable from another (annual revenue = 12 × monthly). Detect with <strong>correlation analysis</strong>.</li>
+<li><strong>Value conflicts:</strong> units (kg vs pound), scales, encodings.</li>
+<li><strong>Tuple duplication.</strong></li>
+</ul>
 <p><strong>Nominal attributes — χ² (chi-square) test:</strong></p>
 <p>$$\chi^2 = \sum_{i}\sum_{j}\frac{(o_{ij} - e_{ij})^2}{e_{ij}}, \qquad e_{ij} = \frac{\text{row}_i\ \text{total} \times \text{col}_j\ \text{total}}{N}$$</p>
 <p><strong>Worked example 2.3.</strong> 1500 people surveyed: like-fiction &amp; male 250, fiction &amp; female 200, non-fiction &amp; male 50, non-fiction &amp; female 1000.
@@ -1155,13 +1163,15 @@ support $= 4000/10000 = 40\%$, confidence $= 4000/6000 = 66.67\%$, lift $= 0.666
 The rule looks strong (40%, 67%), but lift &lt; 1: buying games actually makes buying videos <strong>less</strong> likely than average. Support and confidence alone can mislead.</p>
 <h2 id="u3-32-the-apriori-algorithm">3.2 The Apriori algorithm</h2>
 <p><strong>Apriori property (anti-monotone / downward closure):</strong> <em>every non-empty subset of a frequent itemset must be frequent.</em> Equivalently, if an itemset is infrequent, all its supersets are infrequent — so they can be pruned without counting.</p>
-<p><strong>Algorithm (level-wise search):</strong>
-1. Scan D to count each item → $C_1$; keep those with count ≥ min_sup → $L_1$.
-2. For k = 2, 3, …:
+<p><strong>Algorithm (level-wise search):</strong></p>
+<ol>
+<li>Scan D to count each item → $C_1$; keep those with count ≥ min_sup → $L_1$.</li>
+<li>For k = 2, 3, …:
    - <strong>Join:</strong> $C_k = L_{k-1} \bowtie L_{k-1}$ (join two (k−1)-itemsets that share their first k−2 items).
    - <strong>Prune:</strong> remove any candidate with a (k−1)-subset not in $L_{k-1}$.
-   - <strong>Scan</strong> D to count candidates; $L_k$ = candidates with count ≥ min_sup.
-3. Stop when $L_k$ is empty.</p>
+   - <strong>Scan</strong> D to count candidates; $L_k$ = candidates with count ≥ min_sup.</li>
+<li>Stop when $L_k$ is empty.</li>
+</ol>
 <p><strong>Rule generation:</strong> for every frequent itemset <em>l</em> and every non-empty proper subset <em>s</em>, output $s \Rightarrow (l - s)$ if $\sigma(l)/\sigma(s) \ge$ min_conf.</p>
 <h3 id="u3-worked-example-32--apriori-min-support-count-2-min-confidence-70">Worked example 3.2 — Apriori (min support count 2, min confidence 70%)</h3>
 <div class="scroll"><table>
@@ -1480,9 +1490,11 @@ The rule looks strong (40%, 67%), but lift &lt; 1: buying games actually makes b
 </tr>
 </tbody>
 </table></div>
-<p><strong>Binary data</strong> (counts $M_{11}, M_{00}, M_{10}, M_{01}$):
-- Simple matching coefficient (symmetric binary): $SMC = \dfrac{M_{11}+M_{00}}{M_{11}+M_{00}+M_{10}+M_{01}}$
-- Jaccard coefficient (asymmetric binary): $J = \dfrac{M_{11}}{M_{11}+M_{10}+M_{01}}$, Jaccard distance $= 1 - J$</p>
+<p><strong>Binary data</strong> (counts $M_{11}, M_{00}, M_{10}, M_{01}$):</p>
+<ul>
+<li>Simple matching coefficient (symmetric binary): $SMC = \dfrac{M_{11}+M_{00}}{M_{11}+M_{00}+M_{10}+M_{01}}$</li>
+<li>Jaccard coefficient (asymmetric binary): $J = \dfrac{M_{11}}{M_{11}+M_{10}+M_{01}}$, Jaccard distance $= 1 - J$</li>
+</ul>
 <h3 id="u3-worked-example-35">Worked example 3.5</h3>
 <p>x = (1, 2), y = (3, 5): Euclidean $= \sqrt{4 + 9} = \sqrt{13} = \mathbf{3.606}$; Manhattan $= 2 + 3 = \mathbf{5}$; Minkowski (p = 3) $= (8 + 27)^{1/3} = \mathbf{3.271}$; Chebyshev $= \max(2, 3) = \mathbf{3}$. Note $L_\infty \le L_3 \le L_2 \le L_1$.</p>
 <h3 id="u3-worked-example-36--binary-vectors">Worked example 3.6 — binary vectors</h3>
@@ -1880,10 +1892,12 @@ $\text{Info}_{\text{Outlook}} = \tfrac{5}{14}(0.971) + \tfrac{4}{14}(0) + \tfrac
 </tbody>
 </table></div>
 <p>Gini(D) = 1 − (9/14)² − (5/14)² = 0.459. All three measures choose <strong>Outlook</strong> as the root.</p>
-<p><strong>Second level:</strong>
-- Outlook = Overcast: all 4 are Yes → leaf <strong>Yes</strong>.
-- Outlook = Sunny (5 tuples): Gain(Humidity) = 0.971, Gain(Temp) = 0.571, Gain(Wind) = 0.020 → split on <strong>Humidity</strong> (High → No, Normal → Yes).
-- Outlook = Rain (5 tuples): Gain(Wind) = 0.971, Gain(Temp) = Gain(Humidity) = 0.020 → split on <strong>Wind</strong> (Strong → No, Weak → Yes).</p>
+<p><strong>Second level:</strong></p>
+<ul>
+<li>Outlook = Overcast: all 4 are Yes → leaf <strong>Yes</strong>.</li>
+<li>Outlook = Sunny (5 tuples): Gain(Humidity) = 0.971, Gain(Temp) = 0.571, Gain(Wind) = 0.020 → split on <strong>Humidity</strong> (High → No, Normal → Yes).</li>
+<li>Outlook = Rain (5 tuples): Gain(Wind) = 0.971, Gain(Temp) = Gain(Humidity) = 0.020 → split on <strong>Wind</strong> (Strong → No, Weak → Yes).</li>
+</ul>
 <div class="mermaid">flowchart TD
     O{Outlook?} --&gt;|Sunny| H{Humidity?}
     O --&gt;|Overcast| Y1[Yes]
@@ -2206,9 +2220,11 @@ Gini = (10/14)(1 − 0.49 − 0.09) + (4/14)(1 − 0.25 − 0.25) = (10/14)(0.42
 </table></div>
 <p><strong>Requirements of a good clustering method:</strong> scalability; ability to handle different attribute types; discovery of clusters of <strong>arbitrary shape</strong>; minimal domain knowledge for input parameters; robustness to noise and outliers; insensitivity to input order; handling high dimensionality; interpretability.</p>
 <h2 id="u5-52-types-of-data-in-cluster-analysis">5.2 Types of data in cluster analysis</h2>
-<p>Two data structures:
-- <strong>Data matrix</strong> (object-by-attribute, <em>n × p</em>): rows = objects, columns = attributes ("two-mode").
-- <strong>Dissimilarity matrix</strong> (object-by-object, <em>n × n</em>, lower triangular, d(i, i) = 0) ("one-mode").</p>
+<p>Two data structures:</p>
+<ul>
+<li><strong>Data matrix</strong> (object-by-attribute, <em>n × p</em>): rows = objects, columns = attributes ("two-mode").</li>
+<li><strong>Dissimilarity matrix</strong> (object-by-object, <em>n × n</em>, lower triangular, d(i, i) = 0) ("one-mode").</li>
+</ul>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -2334,19 +2350,23 @@ Gini = (10/14)(1 − 0.49 − 0.09) + (4/14)(1 − 0.25 − 0.25) = (10/14)(0.42
 Final: <strong>C1 = {A1, B1, C2}, C2 = {A3, B2, B3}, C3 = {A2, C1}</strong>, SSE = 14.33.</p>
 <h3 id="u5-k-medoids-and-pam">k-medoids and PAM</h3>
 <p>A <strong>medoid</strong> is the most centrally located <em>actual object</em> of a cluster. Using medoids instead of means makes the method <strong>robust to outliers</strong> and usable with any dissimilarity.</p>
-<p><strong>PAM (Partitioning Around Medoids):</strong>
-1. Select k objects as initial medoids.
-2. Assign every non-medoid to the nearest medoid; total cost = sum of distances.
-3. For each pair (medoid $o_j$, non-medoid $o_h$): compute the <strong>swap cost</strong> $S = \text{cost(after swap)} - \text{cost(before)}$.
-4. If the minimum S &lt; 0, perform that swap and go to step 2; otherwise stop.</p>
+<p><strong>PAM (Partitioning Around Medoids):</strong></p>
+<ol>
+<li>Select k objects as initial medoids.</li>
+<li>Assign every non-medoid to the nearest medoid; total cost = sum of distances.</li>
+<li>For each pair (medoid $o_j$, non-medoid $o_h$): compute the <strong>swap cost</strong> $S = \text{cost(after swap)} - \text{cost(before)}$.</li>
+<li>If the minimum S &lt; 0, perform that swap and go to step 2; otherwise stop.</li>
+</ol>
 <p>Cost per iteration O(k(n−k)²) — fine for small data, too slow for large data.</p>
 <h4 id="u5-worked-example-52--pam-k--2-manhattan-distance">Worked example 5.2 — PAM, k = 2, Manhattan distance</h4>
-<p>O1(1,2), O2(2,2), O3(2,3), O4(6,7), O5(7,7), O6(7,8), O7(3,2). Initial medoids O1, O4.
-- Cost with {O1, O4}: O2→O1 (1), O3→O1 (2), O7→O1 (2), O5→O4 (1), O6→O4 (2) → <strong>8</strong>.
-- Best swap O1 → O2: cost 6 (S = −2) → accept.
-- Best swap O4 → O5: cost 5 (S = −1) → accept.
-- No further swap lowers the cost → stop.
-Final medoids <strong>O2, O5</strong>; clusters {O1, O2, O3, O7} and {O4, O5, O6}; total cost <strong>5</strong>.</p>
+<p>O1(1,2), O2(2,2), O3(2,3), O4(6,7), O5(7,7), O6(7,8), O7(3,2). Initial medoids O1, O4.</p>
+<ul>
+<li>Cost with {O1, O4}: O2→O1 (1), O3→O1 (2), O7→O1 (2), O5→O4 (1), O6→O4 (2) → <strong>8</strong>.</li>
+<li>Best swap O1 → O2: cost 6 (S = −2) → accept.</li>
+<li>Best swap O4 → O5: cost 5 (S = −1) → accept.</li>
+<li>No further swap lowers the cost → stop.
+Final medoids <strong>O2, O5</strong>; clusters {O1, O2, O3, O7} and {O4, O5, O6}; total cost <strong>5</strong>.</li>
+</ul>
 <h3 id="u5-clara-and-clarans-for-large-data">CLARA and CLARANS (for large data)</h3>
 <div class="scroll"><table>
 <thead>
@@ -2470,11 +2490,13 @@ Final medoids <strong>O2, O5</strong>; clusters {O1, O2, O3, O7} and {O4, O5, O6
 </tr>
 </tbody>
 </table></div>
-<p><strong>Single linkage:</strong>
-1. Smallest entry d(A,B) = 2 → merge <strong>{A,B}</strong> at height 2.
-2. Update: d(AB,C) = min(6,5) = 5, d(AB,D) = 9, d(AB,E) = 8. Smallest is d(D,E) = 3 → merge <strong>{D,E}</strong> at 3.
-3. d(C,DE) = min(4,5) = 4, d(AB,DE) = 8, d(AB,C) = 5 → merge <strong>{C,D,E}</strong> at 4.
-4. d(AB,CDE) = min(5, 9, 8) = 5 → merge all at <strong>5</strong>.</p>
+<p><strong>Single linkage:</strong></p>
+<ol>
+<li>Smallest entry d(A,B) = 2 → merge <strong>{A,B}</strong> at height 2.</li>
+<li>Update: d(AB,C) = min(6,5) = 5, d(AB,D) = 9, d(AB,E) = 8. Smallest is d(D,E) = 3 → merge <strong>{D,E}</strong> at 3.</li>
+<li>d(C,DE) = min(4,5) = 4, d(AB,DE) = 8, d(AB,C) = 5 → merge <strong>{C,D,E}</strong> at 4.</li>
+<li>d(AB,CDE) = min(5, 9, 8) = 5 → merge all at <strong>5</strong>.</li>
+</ol>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -2519,11 +2541,13 @@ Final medoids <strong>O2, O5</strong>; clusters {O1, O2, O3, O7} and {O4, O5, O6
   2 |        ┌─┴─┐     │     │   │
   0 |        A   B     C     D   E
 </code></pre>
-<p><strong>Other hierarchical methods (definitions often asked):</strong>
-- <strong>BIRCH:</strong> builds a <strong>CF-tree</strong> of clustering features $CF = (N, LS, SS)$ in one scan; CFs are additive, so clusters are summarised compactly; good for very large numeric data.
-- <strong>ROCK:</strong> for categorical data; uses the number of <strong>links</strong> (common neighbours) between objects instead of distance.
-- <strong>CURE:</strong> represents each cluster by a fixed number of <strong>well-scattered points shrunk</strong> towards the centroid; finds non-spherical clusters and is robust to outliers.
-- <strong>CHAMELEON:</strong> merges clusters using dynamic modelling of relative interconnectivity and closeness.</p>
+<p><strong>Other hierarchical methods (definitions often asked):</strong></p>
+<ul>
+<li><strong>BIRCH:</strong> builds a <strong>CF-tree</strong> of clustering features $CF = (N, LS, SS)$ in one scan; CFs are additive, so clusters are summarised compactly; good for very large numeric data.</li>
+<li><strong>ROCK:</strong> for categorical data; uses the number of <strong>links</strong> (common neighbours) between objects instead of distance.</li>
+<li><strong>CURE:</strong> represents each cluster by a fixed number of <strong>well-scattered points shrunk</strong> towards the centroid; finds non-spherical clusters and is robust to outliers.</li>
+<li><strong>CHAMELEON:</strong> merges clusters using dynamic modelling of relative interconnectivity and closeness.</li>
+</ul>
 <h4 id="u5-worked-example-54--birch-clustering-feature">Worked example 5.4 — BIRCH clustering feature</h4>
 <p>Points (3,4), (2,6), (4,5), (4,7), (3,8): N = 5, LS = (16, 30), SS = 9+16+4+36+16+25+16+49+9+64 = <strong>244</strong>.
 Centroid = LS/N = (3.2, 6). Radius $R = \sqrt{SS/N - \lVert\text{centroid}\rVert^2} = \sqrt{48.8 - 46.24} = \mathbf{1.6}$. Diameter $D = \sqrt{\dfrac{2N\cdot SS - 2\lVert LS\rVert^2}{N(N-1)}} = \sqrt{\dfrac{2440 - 2312}{20}} = \mathbf{2.53}$.
@@ -2598,12 +2622,14 @@ Additivity: merging two clusters just adds their CFs.</p>
 <li>Cons: cluster boundaries are only horizontal or vertical (no diagonal edges); quality depends on the grid's granularity.</li>
 </ul>
 <h4 id="u5-worked-example-56--parent-cell-from-four-children">Worked example 5.6 — parent cell from four children</h4>
-<p>Children (n, mean, SD): (20, 10, 2), (30, 12, 3), (10, 8, 1), (40, 15, 4).
-- n = 100
-- mean = (20·10 + 30·12 + 10·8 + 40·15)/100 = 1240/100 = <strong>12.4</strong>
-- $E[x^2] = \sum n_i(\sigma_i^2 + m_i^2)/n = (20·104 + 30·153 + 10·65 + 40·241)/100 = 169.6$
-- SD = $\sqrt{169.6 - 12.4^2} = \sqrt{15.84} = \mathbf{3.98}$
-- min = smallest child min; max = largest child max.</p>
+<p>Children (n, mean, SD): (20, 10, 2), (30, 12, 3), (10, 8, 1), (40, 15, 4).</p>
+<ul>
+<li>n = 100</li>
+<li>mean = (20·10 + 30·12 + 10·8 + 40·15)/100 = 1240/100 = <strong>12.4</strong></li>
+<li>$E[x^2] = \sum n_i(\sigma_i^2 + m_i^2)/n = (20·104 + 30·153 + 10·65 + 40·241)/100 = 169.6$</li>
+<li>SD = $\sqrt{169.6 - 12.4^2} = \sqrt{15.84} = \mathbf{3.98}$</li>
+<li>min = smallest child min; max = largest child max.</li>
+</ul>
 <hr />
 <h2 id="u5-quick-revision-box">Quick revision box</h2>
 <ul>
@@ -2715,12 +2741,14 @@ Additivity: merging two clusters just adds their CFs.</p>
 <hr />
 <h2 id="u6-61-text-mining--finding-hidden-patterns-in-text">6.1 Text mining — finding hidden patterns in text</h2>
 <p>Text is <strong>unstructured</strong>: no fixed attributes. Text mining turns it into a structured form and then applies mining.</p>
-<p><strong>Pipeline:</strong>
-1. <strong>Tokenisation</strong> — split text into words (tokens).
-2. <strong>Stop-word removal</strong> — drop very common words (the, is, of).
-3. <strong>Stemming / lemmatisation</strong> — reduce words to a root (mining, mined → mine).
-4. <strong>Representation</strong> — <strong>bag-of-words / vector-space model</strong>: each document is a vector of term weights (term–document matrix).
-5. <strong>Mining</strong> — classification (spam filtering), clustering (topic grouping), association (co-occurring terms), information extraction (names, dates), summarisation, sentiment analysis, topic modelling (LSI, LDA).</p>
+<p><strong>Pipeline:</strong></p>
+<ol>
+<li><strong>Tokenisation</strong> — split text into words (tokens).</li>
+<li><strong>Stop-word removal</strong> — drop very common words (the, is, of).</li>
+<li><strong>Stemming / lemmatisation</strong> — reduce words to a root (mining, mined → mine).</li>
+<li><strong>Representation</strong> — <strong>bag-of-words / vector-space model</strong>: each document is a vector of term weights (term–document matrix).</li>
+<li><strong>Mining</strong> — classification (spam filtering), clustering (topic grouping), association (co-occurring terms), information extraction (names, dates), summarisation, sentiment analysis, topic modelling (LSI, LDA).</li>
+</ol>
 <h3 id="u6-tf-idf-weighting">TF-IDF weighting</h3>
 <p>$$\text{tf}(t, d) = \text{count of } t \text{ in } d, \qquad \text{idf}(t) = \log_{10}\frac{N}{\text{df}(t)}, \qquad w(t, d) = \text{tf} \times \text{idf}$$</p>
 <p>A term is important for a document if it is frequent <strong>in that document</strong> but rare <strong>across</strong> documents. A term in every document has idf = 0.</p>
@@ -2784,17 +2812,21 @@ Additivity: merging two clusters just adds their CFs.</p>
 <p>cos(d1, d2) $= \dfrac{3 \times 0.1761^2}{0.9542^2 + 3 \times 0.1761^2} = \mathbf{0.093}$; cos(d1, d3) = <strong>0</strong> (no shared weighted term). "mining" appears everywhere, so it does not help to tell documents apart.</p>
 <h2 id="u6-62-mining-time-series-data">6.2 Mining time-series data</h2>
 <p>A <strong>time series</strong> is a sequence of values measured at equal time intervals (daily stock price, monthly rainfall, sensor readings).</p>
-<p><strong>Four components (trend analysis):</strong>
-1. <strong>Trend (long-term movement, T):</strong> overall upward/downward direction.
-2. <strong>Cyclic movement (C):</strong> long-term oscillations, not of fixed period (business cycles).
-3. <strong>Seasonal movement (S):</strong> patterns that repeat with a fixed calendar period (festival sales every October).
-4. <strong>Irregular / random movement (I):</strong> unpredictable noise.</p>
+<p><strong>Four components (trend analysis):</strong></p>
+<ol>
+<li><strong>Trend (long-term movement, T):</strong> overall upward/downward direction.</li>
+<li><strong>Cyclic movement (C):</strong> long-term oscillations, not of fixed period (business cycles).</li>
+<li><strong>Seasonal movement (S):</strong> patterns that repeat with a fixed calendar period (festival sales every October).</li>
+<li><strong>Irregular / random movement (I):</strong> unpredictable noise.</li>
+</ol>
 <p>Model: $Y = T \times C \times S \times I$ (multiplicative) or $T + C + S + I$ (additive).</p>
-<p><strong>Methods to find the trend:</strong>
-- <strong>Freehand</strong> curve (rough).
-- <strong>Moving average</strong> of order n: replace each value by the mean of n consecutive values; smooths out seasonal/irregular parts.
-- <strong>Least squares</strong> line $y = a + bt$.
-- <strong>Weighted moving average</strong>, exponential smoothing.</p>
+<p><strong>Methods to find the trend:</strong></p>
+<ul>
+<li><strong>Freehand</strong> curve (rough).</li>
+<li><strong>Moving average</strong> of order n: replace each value by the mean of n consecutive values; smooths out seasonal/irregular parts.</li>
+<li><strong>Least squares</strong> line $y = a + bt$.</li>
+<li><strong>Weighted moving average</strong>, exponential smoothing.</li>
+</ul>
 <p><strong>Periodicity analysis:</strong> find repeating patterns (full periodicity: every point repeats; <strong>partial periodicity</strong>: only some points repeat, e.g., "every Monday morning traffic is high"; cyclic association rules). Tools: autocorrelation, Fourier transform.</p>
 <p><strong>Similarity search:</strong> find sequences similar to a query (subsequence or whole), using Euclidean distance after normalisation, or <strong>dynamic time warping</strong> for sequences with shifts. Dimensionality is reduced with DFT/DWT or piecewise aggregate approximation.</p>
 <h3 id="u6-worked-example-62--trend">Worked example 6.2 — trend</h3>
@@ -2808,23 +2840,29 @@ $b = 77.5/42 = \mathbf{1.845}$, $a = 18.375 - 1.845 \times 4.5 = \mathbf{10.071}
 <p>r₁ = −0.375, r₂ = −0.5, <strong>r₃ = 0.75</strong>, r₄ = −0.25 → the peak at lag 3 shows the <strong>period is 3</strong>.</p>
 <h2 id="u6-63-mining-data-streams">6.3 Mining data streams</h2>
 <p>A <strong>data stream</strong> is a continuous, rapid, potentially <strong>unbounded</strong> sequence of data (sensor data, network traffic, click streams, stock ticks, call records).</p>
-<p><strong>Characteristics / challenges:</strong>
-- Huge or infinite volume; cannot store it all.
-- <strong>Single pass</strong> (one look at each element), limited memory, fast response.
-- Data distribution changes over time (<strong>concept drift</strong>).
-- Answers are usually <strong>approximate</strong>.</p>
-<p><strong>Techniques (synopses):</strong>
-- <strong>Sampling:</strong> <strong>reservoir sampling</strong> keeps a uniform random sample of fixed size k: keep the first k items; for the i-th item (i &gt; k), keep it with probability k/i, replacing a random item in the reservoir.
-- <strong>Sliding windows:</strong> analyse only the last w elements (or last w seconds).
-- <strong>Histograms, sketches</strong> (e.g., Count-Min sketch), <strong>wavelets</strong>.
-- <strong>Tilted time frame:</strong> keep recent data at fine granularity, older data at coarse granularity (minutes → hours → days).
-- <strong>Stream OLAP / stream cube.</strong></p>
-<p><strong>Pattern mining in streams — Lossy Counting</strong> (finds frequent items approximately):
-- User gives support s and error ε (ε ≪ s). Divide the stream into buckets of width $w = \lceil 1/\varepsilon \rceil$.
-- Keep entries (item, f, Δ): f = counted frequency, Δ = maximum possible undercount = (bucket id when inserted) − 1.
-- At each bucket boundary b, delete entries with $f + \Delta \le b$.
-- To answer, output items with $f \ge (s - \varepsilon) N$.
-- <strong>Guarantees:</strong> no item with true frequency ≥ sN is missed (no false negatives); a reported count is at most εN below the true count; memory $O(\frac{1}{\varepsilon}\log(\varepsilon N))$.</p>
+<p><strong>Characteristics / challenges:</strong></p>
+<ul>
+<li>Huge or infinite volume; cannot store it all.</li>
+<li><strong>Single pass</strong> (one look at each element), limited memory, fast response.</li>
+<li>Data distribution changes over time (<strong>concept drift</strong>).</li>
+<li>Answers are usually <strong>approximate</strong>.</li>
+</ul>
+<p><strong>Techniques (synopses):</strong></p>
+<ul>
+<li><strong>Sampling:</strong> <strong>reservoir sampling</strong> keeps a uniform random sample of fixed size k: keep the first k items; for the i-th item (i &gt; k), keep it with probability k/i, replacing a random item in the reservoir.</li>
+<li><strong>Sliding windows:</strong> analyse only the last w elements (or last w seconds).</li>
+<li><strong>Histograms, sketches</strong> (e.g., Count-Min sketch), <strong>wavelets</strong>.</li>
+<li><strong>Tilted time frame:</strong> keep recent data at fine granularity, older data at coarse granularity (minutes → hours → days).</li>
+<li><strong>Stream OLAP / stream cube.</strong></li>
+</ul>
+<p><strong>Pattern mining in streams — Lossy Counting</strong> (finds frequent items approximately):</p>
+<ul>
+<li>User gives support s and error ε (ε ≪ s). Divide the stream into buckets of width $w = \lceil 1/\varepsilon \rceil$.</li>
+<li>Keep entries (item, f, Δ): f = counted frequency, Δ = maximum possible undercount = (bucket id when inserted) − 1.</li>
+<li>At each bucket boundary b, delete entries with $f + \Delta \le b$.</li>
+<li>To answer, output items with $f \ge (s - \varepsilon) N$.</li>
+<li><strong>Guarantees:</strong> no item with true frequency ≥ sN is missed (no false negatives); a reported count is at most εN below the true count; memory $O(\frac{1}{\varepsilon}\log(\varepsilon N))$.</li>
+</ul>
 <p>Other stream tasks: stream classification (Hoeffding tree / VFDT, ensembles that adapt to concept drift), stream clustering (CluStream with micro-clusters).</p>
 <h3 id="u6-worked-example-64--lossy-counting---02-w--5-s--03">Worked example 6.4 — lossy counting, ε = 0.2 (w = 5), s = 0.3</h3>
 <p>Stream (20 items): a a b a c | b a a d b | a c a a b | e a a c b</p>
@@ -2861,9 +2899,11 @@ $b = 77.5/42 = \mathbf{1.845}$, $a = 18.375 - 1.845 \times 4.5 = \mathbf{10.071}
 </table></div>
 <p>N = 20, output threshold $(s - \varepsilon)N = 0.1 \times 20 = 2$ → output <strong>a (f = 10), b (f = 4)</strong>. True counts: a = 10, b = 5 — b's count is low by 1 ≤ εN = 4, as guaranteed.</p>
 <h2 id="u6-64-graph-mining-and-social-network-analysis">6.4 Graph mining and social network analysis</h2>
-<p><strong>Graph mining</strong> discovers patterns in data modelled as graphs:
-- <strong>Frequent subgraph mining:</strong> subgraphs that occur in many graphs (e.g., common chemical substructures). Algorithms: Apriori-based (AGM, FSG — grow by one edge/vertex) and pattern-growth (gSpan, using DFS codes). Hard part: subgraph isomorphism is NP-complete.
-- Graph classification, clustering, indexing.</p>
+<p><strong>Graph mining</strong> discovers patterns in data modelled as graphs:</p>
+<ul>
+<li><strong>Frequent subgraph mining:</strong> subgraphs that occur in many graphs (e.g., common chemical substructures). Algorithms: Apriori-based (AGM, FSG — grow by one edge/vertex) and pattern-growth (gSpan, using DFS codes). Hard part: subgraph isomorphism is NP-complete.</li>
+<li>Graph classification, clustering, indexing.</li>
+</ul>
 <p><strong>Social network analysis (SNA)</strong> studies people (nodes) and relationships (edges). Properties of real social networks: <strong>small-world</strong> (short average path length — "six degrees"), <strong>high clustering</strong>, <strong>power-law degree distribution</strong> (few hubs, many low-degree nodes), densification over time.</p>
 <p><strong>Key measures (n nodes):</strong></p>
 <div class="scroll"><table>
@@ -3024,10 +3064,12 @@ C and D are the brokers: removing the edge C–D splits the network into two com
 </ol>
 <p>Applications: site redesign, personalisation and recommendation, caching/prefetching, targeted advertising.</p>
 <h2 id="u7-72-hubs-and-authorities--hits">7.2 Hubs and authorities — HITS</h2>
-<p><strong>HITS (Hyperlink-Induced Topic Search, Kleinberg 1998):</strong>
-- An <strong>authority</strong> is a page with good content on a topic — many good hubs point to it.
-- A <strong>hub</strong> is a page that points to many good authorities (e.g., a curated list of links).
-- Mutual reinforcement:</p>
+<p><strong>HITS (Hyperlink-Induced Topic Search, Kleinberg 1998):</strong></p>
+<ul>
+<li>An <strong>authority</strong> is a page with good content on a topic — many good hubs point to it.</li>
+<li>A <strong>hub</strong> is a page that points to many good authorities (e.g., a curated list of links).</li>
+<li>Mutual reinforcement:</li>
+</ul>
 <p>$$a(p) = \sum_{q \to p} h(q), \qquad h(p) = \sum_{p \to q} a(q)$$</p>
 <p>In matrix form, with adjacency matrix A: $a = A^T h$, $h = A a$; iterate and <strong>normalise</strong> each step. a converges to the principal eigenvector of $A^TA$, h to that of $AA^T$.</p>
 <p><strong>Steps:</strong> (1) send the query to a search engine → <strong>root set</strong> (e.g., top 200 pages); (2) add pages linked to and from the root set → <strong>base set</strong>; (3) iterate the update rules on the base-set graph; (4) report top authorities and hubs. HITS is <strong>query-dependent</strong> and computed at query time.</p>
@@ -3064,11 +3106,13 @@ C and D are the brokers: removing the edge C–D splits the network into two com
 </table></div>
 <h3 id="u7-worked-example-71--pagerank-d--085">Worked example 7.1 — PageRank (d = 0.85)</h3>
 <p>Links: A → B, A → C, B → C, C → A, D → C. N = 4. Out-degrees: L(A) = 2, L(B) = 1, L(C) = 1, L(D) = 1.</p>
-<p>Equations:
-- $PR(A) = 0.0375 + 0.85\,PR(C)$
-- $PR(B) = 0.0375 + 0.85\,PR(A)/2$
-- $PR(C) = 0.0375 + 0.85\,[PR(A)/2 + PR(B) + PR(D)]$
-- $PR(D) = 0.0375$ (no in-links)</p>
+<p>Equations:</p>
+<ul>
+<li>$PR(A) = 0.0375 + 0.85\,PR(C)$</li>
+<li>$PR(B) = 0.0375 + 0.85\,PR(A)/2$</li>
+<li>$PR(C) = 0.0375 + 0.85\,[PR(A)/2 + PR(B) + PR(D)]$</li>
+<li>$PR(D) = 0.0375$ (no in-links)</li>
+</ul>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -3135,17 +3179,21 @@ Best authority = <strong>C</strong>; best hub = <strong>A</strong> (it points to
 </ul>
 <h2 id="u7-75-information-privacy-security-and-social-impacts">7.5 Information privacy, security and social impacts</h2>
 <p><strong>Privacy concerns:</strong> mining can reveal sensitive personal information (health, location, purchase habits, political views) and link records across sources to re-identify people.</p>
-<p><strong>Privacy-preserving data mining (PPDM) methods:</strong>
-- <strong>Randomisation / perturbation:</strong> add noise to values; reconstruct the distribution, not individual values.
-- <strong>k-anonymity:</strong> generalise or suppress quasi-identifiers (age, ZIP, gender) so each record is indistinguishable from at least k−1 others; <strong>l-diversity</strong> adds variety of sensitive values in each group.
-- <strong>Data swapping, aggregation, suppression.</strong>
-- <strong>Distributed / secure multi-party computation:</strong> mine across parties without sharing raw data.
-- <strong>Differential privacy:</strong> add calibrated noise so the result barely changes whether or not one person is in the data.</p>
+<p><strong>Privacy-preserving data mining (PPDM) methods:</strong></p>
+<ul>
+<li><strong>Randomisation / perturbation:</strong> add noise to values; reconstruct the distribution, not individual values.</li>
+<li><strong>k-anonymity:</strong> generalise or suppress quasi-identifiers (age, ZIP, gender) so each record is indistinguishable from at least k−1 others; <strong>l-diversity</strong> adds variety of sensitive values in each group.</li>
+<li><strong>Data swapping, aggregation, suppression.</strong></li>
+<li><strong>Distributed / secure multi-party computation:</strong> mine across parties without sharing raw data.</li>
+<li><strong>Differential privacy:</strong> add calibrated noise so the result barely changes whether or not one person is in the data.</li>
+</ul>
 <p><strong>Security measures:</strong> access control, encryption, auditing, data minimisation, purpose limitation, informed consent (e.g., India's Digital Personal Data Protection Act, 2023; the EU GDPR).</p>
-<p><strong>Social impacts:</strong>
-- <em>Positive:</em> better products and services, fraud prevention, medical advances, personalised education.
-- <em>Negative:</em> loss of privacy, surveillance, discrimination (biased models in credit or hiring), filter bubbles, misuse of profiles for manipulation.
-- Mining should be <strong>transparent, fair and accountable</strong>: explain decisions, test for bias, keep humans in the loop.</p>
+<p><strong>Social impacts:</strong></p>
+<ul>
+<li><em>Positive:</em> better products and services, fraud prevention, medical advances, personalised education.</li>
+<li><em>Negative:</em> loss of privacy, surveillance, discrimination (biased models in credit or hiring), filter bubbles, misuse of profiles for manipulation.</li>
+<li>Mining should be <strong>transparent, fair and accountable</strong>: explain decisions, test for bias, keep humans in the loop.</li>
+</ul>
 <hr />
 <h2 id="u7-quick-revision-box">Quick revision box</h2>
 <ul>
@@ -3248,10 +3296,12 @@ Best authority = <strong>C</strong>; best hub = <strong>A</strong> (it points to
 <li><strong>Write-once, read-many</strong>; optimised for high throughput streaming reads, not low-latency random access; not good for many small files.</li>
 </ul>
 <h3 id="u8-worked-example-81--hdfs-storage">Worked example 8.1 — HDFS storage</h3>
-<p>A 1000 MB file, block size 128 MB, replication 3:
-- Blocks $= \lceil 1000/128 \rceil = \mathbf{8}$ (7 full blocks + a last block of 1000 − 7 × 128 = <strong>104 MB</strong>).
-- Block replicas stored = 8 × 3 = <strong>24</strong>.
-- Raw disk used = 1000 × 3 = <strong>3000 MB</strong> (the last block occupies only 104 MB, not 128 MB).</p>
+<p>A 1000 MB file, block size 128 MB, replication 3:</p>
+<ul>
+<li>Blocks $= \lceil 1000/128 \rceil = \mathbf{8}$ (7 full blocks + a last block of 1000 − 7 × 128 = <strong>104 MB</strong>).</li>
+<li>Block replicas stored = 8 × 3 = <strong>24</strong>.</li>
+<li>Raw disk used = 1000 × 3 = <strong>3000 MB</strong> (the last block occupies only 104 MB, not 128 MB).</li>
+</ul>
 <h2 id="u8-84-mapreduce--distributed-processing">8.4 MapReduce — distributed processing</h2>
 <p>A programming model for processing large data in parallel:</p>
 <ol>
@@ -4074,13 +4124,15 @@ Other 3-sets are pruned because they contain an infrequent pair ({AV, Web camera
 </tbody>
 </table></div>
 <p><strong>L2</strong> = {A1,A5}, {A2,A3}, {A2,A4}, {A2,A6}, {A2,A8}, {A4,A8}, {A5,A6}, {A5,A7}, {A6,A7}, {A6,A8} (10 pairs).</p>
-<p><strong>C3</strong> — join L2 pairs that share the first item, then prune:
-- {A2,A3,A4}: {A3,A4} ∉ L2 → pruned. {A2,A3,A6}, {A2,A3,A8}: pruned ({A3,A6}, {A3,A8} ∉ L2).
-- {A2,A4,A6}: {A4,A6} ∉ L2 → pruned. <strong>{A2,A4,A8}</strong>: all subsets in L2 → count = <strong>2</strong> (T2, T9) ✔.
-- <strong>{A2,A6,A8}</strong>: all subsets in L2 → count = 1 (T9) ✘.
-- <strong>{A5,A6,A7}</strong>: all subsets in L2 → count = 1 (T5) ✘.
-- {A6,A7,A8}: {A7,A8} ∉ L2 → pruned.
-- {A1,A5,…}: A1 pairs only with A5, so nothing to join.</p>
+<p><strong>C3</strong> — join L2 pairs that share the first item, then prune:</p>
+<ul>
+<li>{A2,A3,A4}: {A3,A4} ∉ L2 → pruned. {A2,A3,A6}, {A2,A3,A8}: pruned ({A3,A6}, {A3,A8} ∉ L2).</li>
+<li>{A2,A4,A6}: {A4,A6} ∉ L2 → pruned. <strong>{A2,A4,A8}</strong>: all subsets in L2 → count = <strong>2</strong> (T2, T9) ✔.</li>
+<li><strong>{A2,A6,A8}</strong>: all subsets in L2 → count = 1 (T9) ✘.</li>
+<li><strong>{A5,A6,A7}</strong>: all subsets in L2 → count = 1 (T5) ✘.</li>
+<li>{A6,A7,A8}: {A7,A8} ∉ L2 → pruned.</li>
+<li>{A1,A5,…}: A1 pairs only with A5, so nothing to join.</li>
+</ul>
 <p><strong>L3</strong> = {A2, A4, A8}. <strong>C4</strong> is empty → stop.</p>
 <p><strong>All frequent itemsets (19):</strong> 8 single items + 10 pairs + {A2, A4, A8}.
 Maximal frequent itemsets: {A2,A4,A8}, {A1,A5}, {A2,A3}, {A2,A6}, {A5,A6}, {A5,A7}, {A6,A7}, {A6,A8}.
@@ -4318,10 +4370,12 @@ SUCH THAT R1.price &lt; 100 AND R1.shelf &lt;= 1.25 * MIN(R0.shelf)
 <blockquote>
 <p>⚠️ The minimum support and confidence are not legible in the source. This data set is the standard textbook example (Dunham) that uses <strong>min support 30% and min confidence 50%</strong>, so we solve with those values. If your copy shows other values, redo the counting with the same steps.</p>
 </blockquote>
-<p>Minimum support count = ⌈0.3 × 5⌉ = <strong>2</strong>.
-- <strong>C1:</strong> Bread 4, Butter 3, Coke 2, Jelly 1 ✘, Milk 2 → L1 = {Bread, Butter, Coke, Milk}
-- <strong>C2:</strong> {Bread, Butter} <strong>3 ✔</strong>, {Bread, Coke} 1, {Bread, Milk} 1, {Butter, Coke} 0, {Butter, Milk} 1, {Coke, Milk} 1 → L2 = {Bread, Butter}
-- <strong>C3:</strong> none → stop.</p>
+<p>Minimum support count = ⌈0.3 × 5⌉ = <strong>2</strong>.</p>
+<ul>
+<li><strong>C1:</strong> Bread 4, Butter 3, Coke 2, Jelly 1 ✘, Milk 2 → L1 = {Bread, Butter, Coke, Milk}</li>
+<li><strong>C2:</strong> {Bread, Butter} <strong>3 ✔</strong>, {Bread, Coke} 1, {Bread, Milk} 1, {Butter, Coke} 0, {Butter, Milk} 1, {Coke, Milk} 1 → L2 = {Bread, Butter}</li>
+<li><strong>C3:</strong> none → stop.</li>
+</ul>
 <p>Rules: <strong>Bread ⇒ Butter</strong> (support 60%, confidence 3/4 = <strong>75%</strong>) and <strong>Butter ⇒ Bread</strong> (support 60%, confidence 3/3 = <strong>100%</strong>) — both strong.</p>
 <h3 id="pyq-2011-q10a-agglomerative-clustering-of-five-items-dendrogram">Q10(a). Agglomerative clustering of five items (dendrogram)</h3>
 <div class="scroll"><table>
@@ -4378,10 +4432,12 @@ SUCH THAT R1.price &lt; 100 AND R1.shelf &lt;= 1.25 * MIN(R0.shelf)
 </tr>
 </tbody>
 </table></div>
-<p><strong>Single linkage:</strong>
-1. Smallest distance 1, for both A–B and C–D (a tie) → merge <strong>{A,B}</strong> and <strong>{C,D}</strong> at level 1.
-2. d(AB, CD) = min(2, 2, 2, 4) = <strong>2</strong>; d(AB, E) = min(3, 3) = 3; d(CD, E) = min(5, 3) = 3 → merge <strong>{A,B,C,D}</strong> at level 2.
-3. d(ABCD, E) = <strong>3</strong> → merge everything at level 3.</p>
+<p><strong>Single linkage:</strong></p>
+<ol>
+<li>Smallest distance 1, for both A–B and C–D (a tie) → merge <strong>{A,B}</strong> and <strong>{C,D}</strong> at level 1.</li>
+<li>d(AB, CD) = min(2, 2, 2, 4) = <strong>2</strong>; d(AB, E) = min(3, 3) = 3; d(CD, E) = min(5, 3) = 3 → merge <strong>{A,B,C,D}</strong> at level 2.</li>
+<li>d(ABCD, E) = <strong>3</strong> → merge everything at level 3.</li>
+</ol>
 <pre><code>level
   3 |         ┌─────────────┐
   2 |   ┌─────┴─────┐       │
@@ -4481,15 +4537,19 @@ SUCH THAT R1.price &lt; 100 AND R1.shelf &lt;= 1.25 * MIN(R0.shelf)
 </tr>
 </tbody>
 </table></div>
-<p><strong>Group B (visible)</strong>
-- <strong>Q2. Define data mining; advantages over traditional approaches (2 + 3).</strong> Definition: <a href="#u1-11-what-is-data-mining">Unit 1 §1.1</a>. Advantages over traditional query/statistical analysis: finds unknown patterns automatically (no prior hypothesis needed), scales to huge, high-dimensional data, handles many data types, gives predictive models, and supports decision making with less manual effort.
-- <strong>Q3. Data marts and their types (2 + 3).</strong> <a href="#q1-b-short-answer-5-marks">Unit 1 questions Q3</a>.
-- <strong>Q4. Web mining vs data mining (2 + 3).</strong> <a href="#u7-71-web-mining-and-its-three-types">Unit 7 §7.1</a>.</p>
-<p><strong>Group C (visible)</strong>
-- <strong>Q9(a).</strong> Clustering; why categorical data is hard; partitional vs hierarchical (2 + 2 + 3) — <a href="#q5-b-short-answer">Unit 5 questions Q1, Q4, Q8</a>.
-- <strong>Q9(b).</strong> PAM algorithm and its performance vs CLARA and CLARANS (5 + 3) — <a href="#u5-53-partitioning-methods">Unit 5 §5.3</a> and <a href="#q5-b-short-answer">questions Q3</a>.
-- <strong>Q10.</strong> (a) Define decision tree (2); (b) advantages/disadvantages vs other approaches (5); (c) principle of tree construction (3); (d) classification, supervised vs unsupervised (2 + 3) — <a href="#u4-44-decision-tree-induction-id3-c45-cart">Unit 4 §4.4</a> and <a href="#q4-b-short-answer">Unit 4 questions Q5, Q6</a>.
-- <strong>Q11. Short notes (any 3):</strong> web mining (<a href="#u7">Unit 7</a>); issues and challenges in data mining (<a href="#u1-15-major-challenges-issues-in-data-mining">Unit 1 §1.5</a>); text mining (<a href="#q6-b-short-answer">Unit 6 questions Q1</a>); GSP algorithm (<a href="#q6-b-short-answer">Unit 6 questions Q3</a>); DIC algorithm (<a href="#q3-b-short-answer">Unit 3 questions Q5</a>).</p>
+<p><strong>Group B (visible)</strong></p>
+<ul>
+<li><strong>Q2. Define data mining; advantages over traditional approaches (2 + 3).</strong> Definition: <a href="#u1-11-what-is-data-mining">Unit 1 §1.1</a>. Advantages over traditional query/statistical analysis: finds unknown patterns automatically (no prior hypothesis needed), scales to huge, high-dimensional data, handles many data types, gives predictive models, and supports decision making with less manual effort.</li>
+<li><strong>Q3. Data marts and their types (2 + 3).</strong> <a href="#q1-b-short-answer-5-marks">Unit 1 questions Q3</a>.</li>
+<li><strong>Q4. Web mining vs data mining (2 + 3).</strong> <a href="#u7-71-web-mining-and-its-three-types">Unit 7 §7.1</a>.</li>
+</ul>
+<p><strong>Group C (visible)</strong></p>
+<ul>
+<li><strong>Q9(a).</strong> Clustering; why categorical data is hard; partitional vs hierarchical (2 + 2 + 3) — <a href="#q5-b-short-answer">Unit 5 questions Q1, Q4, Q8</a>.</li>
+<li><strong>Q9(b).</strong> PAM algorithm and its performance vs CLARA and CLARANS (5 + 3) — <a href="#u5-53-partitioning-methods">Unit 5 §5.3</a> and <a href="#q5-b-short-answer">questions Q3</a>.</li>
+<li><strong>Q10.</strong> (a) Define decision tree (2); (b) advantages/disadvantages vs other approaches (5); (c) principle of tree construction (3); (d) classification, supervised vs unsupervised (2 + 3) — <a href="#u4-44-decision-tree-induction-id3-c45-cart">Unit 4 §4.4</a> and <a href="#q4-b-short-answer">Unit 4 questions Q5, Q6</a>.</li>
+<li><strong>Q11. Short notes (any 3):</strong> web mining (<a href="#u7">Unit 7</a>); issues and challenges in data mining (<a href="#u1-15-major-challenges-issues-in-data-mining">Unit 1 §1.5</a>); text mining (<a href="#q6-b-short-answer">Unit 6 questions Q1</a>); GSP algorithm (<a href="#q6-b-short-answer">Unit 6 questions Q3</a>); DIC algorithm (<a href="#q3-b-short-answer">Unit 3 questions Q5</a>).</li>
+</ul>
 <p><em>Missing from the source:</em> MCQs i–iii, Questions 5–8.</p>
 <hr />
 <h2 id="pyq-802a-b-it-802a-2010">B. IT-802A, 2010</h2>
@@ -4555,16 +4615,20 @@ SUCH THAT R1.price &lt; 100 AND R1.shelf &lt;= 1.25 * MIN(R0.shelf)
 </tr>
 </tbody>
 </table></div>
-<p><strong>Group B</strong>
-- <strong>Q2. State the Apriori algorithm (5).</strong> <a href="#u3-32-the-apriori-algorithm">Unit 3 §3.2</a>.
-- <strong>Q3. Data mart; data mart vs data warehouse (2 + 3).</strong> <a href="#q1-b-short-answer-5-marks">Unit 1 questions Q3</a>.
-- <strong>Q4. Partitioning technique for frequent itemsets; why it is more efficient than Apriori (3 + 2).</strong> <a href="#q3-b-short-answer">Unit 3 questions Q4</a>.
-- <strong>Q5. Dynamic Itemset Counting (5).</strong> <a href="#q3-b-short-answer">Unit 3 questions Q5</a>.
-- <strong>Q6. Clustering and its two main methods (5).</strong> <a href="#q5-b-short-answer">Unit 5 questions Q1</a>.</p>
-<p><strong>Group C</strong>
-- <strong>Q7.</strong> (a) Define DW and characteristics (2 + 1); (b) OLTP vs OLAP (4); (c) why a separate DW for OLAP (2); (d) star schema for sales with dimensions time, item, branch and measures quantity, value, starting from base cuboid [day, item, branch] (3); (e) OLAP operations to list total sales of each branch in 2008 (3) — all answered in <a href="#q1">Unit 1 questions</a> (C-Q1 covers (d) and (e); B-Q2 and B-Q5 cover (b) and (c)).
-- <strong>Q10.</strong> (a) Uses of training and test sets (2); (b) principle of FP-growth (5); (c) outlier in clustering (2); (d) decision tree, information gain and its use (2 + 2 + 2) — <a href="#q4-b-short-answer">Unit 4 questions Q4</a>, <a href="#u3-33-fp-growth-frequent-pattern-tree">Unit 3 §3.3</a>, <a href="#q5-b-short-answer">Unit 5 questions Q7</a>, <a href="#q4-b-short-answer">Unit 4 questions Q1</a>.
-- <strong>Q11. Short notes (any 3):</strong> DBMS vs data mining — a DBMS stores and retrieves data with exact queries (answers what you ask); data mining discovers hidden patterns and builds models (finds what you did not know to ask). Generalised association rules — rules across levels of an item taxonomy, e.g. "milk ⇒ bread" where "milk" generalises "skimmed milk" and "toned milk"; support is counted at each level, usually with lower thresholds at lower levels. Decision tree construction — <a href="#u4-44-decision-tree-induction-id3-c45-cart">Unit 4 §4.4</a>. PAM — <a href="#u5-53-partitioning-methods">Unit 5 §5.3</a>. CLARANS vs PAM and CLARA — <a href="#u5-clara-and-clarans-for-large-data">Unit 5 §5.3 table</a>.</p>
+<p><strong>Group B</strong></p>
+<ul>
+<li><strong>Q2. State the Apriori algorithm (5).</strong> <a href="#u3-32-the-apriori-algorithm">Unit 3 §3.2</a>.</li>
+<li><strong>Q3. Data mart; data mart vs data warehouse (2 + 3).</strong> <a href="#q1-b-short-answer-5-marks">Unit 1 questions Q3</a>.</li>
+<li><strong>Q4. Partitioning technique for frequent itemsets; why it is more efficient than Apriori (3 + 2).</strong> <a href="#q3-b-short-answer">Unit 3 questions Q4</a>.</li>
+<li><strong>Q5. Dynamic Itemset Counting (5).</strong> <a href="#q3-b-short-answer">Unit 3 questions Q5</a>.</li>
+<li><strong>Q6. Clustering and its two main methods (5).</strong> <a href="#q5-b-short-answer">Unit 5 questions Q1</a>.</li>
+</ul>
+<p><strong>Group C</strong></p>
+<ul>
+<li><strong>Q7.</strong> (a) Define DW and characteristics (2 + 1); (b) OLTP vs OLAP (4); (c) why a separate DW for OLAP (2); (d) star schema for sales with dimensions time, item, branch and measures quantity, value, starting from base cuboid [day, item, branch] (3); (e) OLAP operations to list total sales of each branch in 2008 (3) — all answered in <a href="#q1">Unit 1 questions</a> (C-Q1 covers (d) and (e); B-Q2 and B-Q5 cover (b) and (c)).</li>
+<li><strong>Q10.</strong> (a) Uses of training and test sets (2); (b) principle of FP-growth (5); (c) outlier in clustering (2); (d) decision tree, information gain and its use (2 + 2 + 2) — <a href="#q4-b-short-answer">Unit 4 questions Q4</a>, <a href="#u3-33-fp-growth-frequent-pattern-tree">Unit 3 §3.3</a>, <a href="#q5-b-short-answer">Unit 5 questions Q7</a>, <a href="#q4-b-short-answer">Unit 4 questions Q1</a>.</li>
+<li><strong>Q11. Short notes (any 3):</strong> DBMS vs data mining — a DBMS stores and retrieves data with exact queries (answers what you ask); data mining discovers hidden patterns and builds models (finds what you did not know to ask). Generalised association rules — rules across levels of an item taxonomy, e.g. "milk ⇒ bread" where "milk" generalises "skimmed milk" and "toned milk"; support is counted at each level, usually with lower thresholds at lower levels. Decision tree construction — <a href="#u4-44-decision-tree-induction-id3-c45-cart">Unit 4 §4.4</a>. PAM — <a href="#u5-53-partitioning-methods">Unit 5 §5.3</a>. CLARANS vs PAM and CLARA — <a href="#u5-clara-and-clarans-for-large-data">Unit 5 §5.3 table</a>.</li>
+</ul>
 <p><em>Missing from the source:</em> MCQs vi–ix, Questions 8 and 9.</p>
 <hr />
 <h2 id="pyq-802a-c-it-802a-2011-separate-supplementary">C. IT-802A, 2011 (separate supplementary)</h2>
@@ -4610,18 +4674,22 @@ SUCH THAT R1.price &lt; 100 AND R1.shelf &lt;= 1.25 * MIN(R0.shelf)
 </tr>
 </tbody>
 </table></div>
-<p><strong>Group B (any 3 × 5)</strong>
-- <strong>Q2. Entropy and information gain.</strong> <a href="#q4-b-short-answer">Unit 4 questions Q1</a>.
-- <strong>Q3. Construction and pruning phases of a decision tree.</strong> <a href="#u4-overfitting-and-pruning">Unit 4 §4.4</a>.
-- <strong>Q4. Clustering and its basic features.</strong> <a href="#q5-b-short-answer">Unit 5 questions Q1</a>.
-- <strong>Q5. ROLAP and MOLAP.</strong> <a href="#q1-c-long-answer-15-marks">Unit 1 questions C-Q3</a>.
-- <strong>Q6. How FP-growth overcomes the shortcomings of other algorithms.</strong> <a href="#q3-b-short-answer">Unit 3 questions Q3</a>.
-- <strong>Q7. Operational data vs informational data.</strong> Operational data: current, detailed, volatile (constantly updated), application-oriented, normalised, used for day-to-day transactions. Informational data: historical, summarised and detailed, non-volatile, subject-oriented, integrated from many sources, used for analysis and decisions. (Same contrast as OLTP vs OLAP.)</p>
-<p><strong>Group C (any 3 × 15)</strong>
-- <strong>Q8.</strong> (a) What is data mining; (b) KDD vs data mining; (c) DBMS vs data mining — <a href="#u1">Unit 1 §1.1–1.2</a>, plus the DBMS contrast in section B above.
-- <strong>Q9.</strong> (a) Define a data warehouse; (b) functions of back-end tools — <strong>data extraction</strong> (from heterogeneous sources), <strong>data cleaning</strong> (detect and fix errors), <strong>data transformation</strong> (convert to warehouse format, integrate), <strong>load</strong> (sort, summarise, consolidate, build indexes and partitions), <strong>refresh</strong> (propagate source updates).
-- <strong>Q10.</strong> (a) Multidimensional data model with an example; (b) star vs snowflake — <a href="#u1-18-multidimensional-model-star-snowflake-fact-constellation">Unit 1 §1.8</a>.
-- <strong>Q11.</strong> (a) Reasons for creating a data mart; (b) types of data marts; (c) metadata — <a href="#q1-b-short-answer-5-marks">Unit 1 questions Q3, Q4</a>.</p>
+<p><strong>Group B (any 3 × 5)</strong></p>
+<ul>
+<li><strong>Q2. Entropy and information gain.</strong> <a href="#q4-b-short-answer">Unit 4 questions Q1</a>.</li>
+<li><strong>Q3. Construction and pruning phases of a decision tree.</strong> <a href="#u4-overfitting-and-pruning">Unit 4 §4.4</a>.</li>
+<li><strong>Q4. Clustering and its basic features.</strong> <a href="#q5-b-short-answer">Unit 5 questions Q1</a>.</li>
+<li><strong>Q5. ROLAP and MOLAP.</strong> <a href="#q1-c-long-answer-15-marks">Unit 1 questions C-Q3</a>.</li>
+<li><strong>Q6. How FP-growth overcomes the shortcomings of other algorithms.</strong> <a href="#q3-b-short-answer">Unit 3 questions Q3</a>.</li>
+<li><strong>Q7. Operational data vs informational data.</strong> Operational data: current, detailed, volatile (constantly updated), application-oriented, normalised, used for day-to-day transactions. Informational data: historical, summarised and detailed, non-volatile, subject-oriented, integrated from many sources, used for analysis and decisions. (Same contrast as OLTP vs OLAP.)</li>
+</ul>
+<p><strong>Group C (any 3 × 15)</strong></p>
+<ul>
+<li><strong>Q8.</strong> (a) What is data mining; (b) KDD vs data mining; (c) DBMS vs data mining — <a href="#u1">Unit 1 §1.1–1.2</a>, plus the DBMS contrast in section B above.</li>
+<li><strong>Q9.</strong> (a) Define a data warehouse; (b) functions of back-end tools — <strong>data extraction</strong> (from heterogeneous sources), <strong>data cleaning</strong> (detect and fix errors), <strong>data transformation</strong> (convert to warehouse format, integrate), <strong>load</strong> (sort, summarise, consolidate, build indexes and partitions), <strong>refresh</strong> (propagate source updates).</li>
+<li><strong>Q10.</strong> (a) Multidimensional data model with an example; (b) star vs snowflake — <a href="#u1-18-multidimensional-model-star-snowflake-fact-constellation">Unit 1 §1.8</a>.</li>
+<li><strong>Q11.</strong> (a) Reasons for creating a data mart; (b) types of data marts; (c) metadata — <a href="#q1-b-short-answer-5-marks">Unit 1 questions Q3, Q4</a>.</li>
+</ul>
 <p><em>Missing from the source:</em> MCQs vii–x and sub-part marks.</p></article></section>
 <section id="cheat" data-kind="Revision" hidden><article><h1 id="cheat-data-mining-cs505--one-page-exam-cheat-sheet">Data Mining (CS505) — One-page exam cheat sheet</h1>
 <p>Read this the night before and again 30 minutes before the exam. Every formula links back to a worked example in the units.</p>
