@@ -1,4 +1,4 @@
-"""Build the student website (site/index.html) from the Markdown files.
+"""Build the student website (docs/index.html, served by GitHub Pages) from the Markdown files.
 
 Teacher use only:   python -m pip install markdown   then   python checks/build_site.py
 The result is one self-contained HTML page: unit menu, rendered maths (KaTeX),
@@ -13,7 +13,7 @@ import unicodedata
 import markdown
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "site" / "index.html"
+OUT = ROOT / "docs" / "index.html"
 
 UNITS = [
     ("01-introduction", "Introduction and data warehousing"),

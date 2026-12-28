@@ -6,7 +6,7 @@
 
 This repository is a complete, exam-oriented study pack: a readable tutorial for every module of the syllabus, worked numericals with step-by-step solutions, practice questions with answers, and past university papers solved in full. Every numerical answer has been recomputed and checked by computer.
 
-**Easiest way to study:** open the study website your teacher shares with you (same content, with a unit menu, rendered formulas and answers you can open one at a time). To read it offline, download [`site/index.html`](site/index.html) and open it in a browser.
+**Easiest way to study:** open the study website at **https://tec4tric.github.io/data-mining-cs505/** (same content, with a unit menu, rendered formulas and answers you can open one at a time). To read it offline, download [`docs/index.html`](docs/index.html) and open it in a browser.
 
 ---
 
@@ -49,7 +49,7 @@ Classic textbook data sets (the 9-transaction AllElectronics database, the 14-da
 
 ## ⚠️ Notes
 
-- This repository is **private** and meant for students of this course only. Please do not re-upload it publicly.
+- Past-paper questions are close paraphrases of the printed papers, with links to where each paper was found.
 - Found a mistake? Tell your teacher; the matching script makes it easy to check and fix.
 
 ## For the teacher
@@ -60,5 +60,5 @@ The `checks/` folder holds the answer-checking scripts (plain Python, no extra l
 python checks/run_all.py          # recomputes every numerical answer: should print 9/9 scripts passed
 python checks/pyq_numericals.py   # prints the full working of every past-paper numerical
 python -m pip install markdown
-python checks/build_site.py       # rebuilds site/index.html after you edit any .md file
+python checks/build_site.py       # rebuilds docs/index.html (the website) after you edit any .md file
 ```
