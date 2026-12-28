@@ -4,7 +4,9 @@
 **Course:** CS505 Data Mining (Professional Elective) · 3 credits · CIA-1 20 + CIA-2 20 + End-semester 60
 **Teacher:** Sayan De
 
-This repository is a complete, exam-oriented study pack: a readable tutorial for every module of the syllabus, worked numericals with step-by-step solutions, practice questions with answers, and past university papers solved in full. **Every numerical answer is recomputed by a Python script in [`scripts/`](scripts)**, so you can trust (and re-check) the numbers.
+This repository is a complete, exam-oriented study pack: a readable tutorial for every module of the syllabus, worked numericals with step-by-step solutions, practice questions with answers, and past university papers solved in full. Every numerical answer has been recomputed and checked by computer.
+
+**Easiest way to study:** open the study website your teacher shares with you (same content, with a unit menu, rendered formulas and answers you can open one at a time). To read it offline, download [`site/index.html`](site/index.html) and open it in a browser.
 
 ---
 
@@ -37,32 +39,6 @@ Each tutorial has: syllabus line → concepts → formulas → worked examples �
 
 [pyq/README.md](pyq/README.md) lists **7 past papers** (6 WBUT/MAKAUT university papers from 2009–2014 and 1 MAKAUT-affiliated college paper from 2016-17) with full solutions, their sources, and the printing errors we found. Questions labelled **[PYQ]** inside the units come from these papers; everything else is practice.
 
-## 🐍 Check any answer yourself
-
-Only Python 3.8+ is needed (no extra libraries).
-
-```bash
-git clone <this repository>
-cd <repository folder>
-python scripts/run_all.py                    # runs every check: should print 9/9 scripts passed
-python scripts/unit03_association.py         # prints every Apriori / FP-tree / DHP table
-python scripts/pyq_numericals.py             # prints the full working of every past-paper numerical
-```
-
-Change the data inside a script to practise on your own numbers — the printed tables show each step the way an exam answer should.
-
-| Script | Covers |
-|---|---|
-| `unit01_intro_warehouse.py` | cuboid counts, OLAP roll-up/slice/dice |
-| `unit02_preprocessing.py` | mean, median, mode, quartiles, SD, normalisation, binning, χ², correlation |
-| `unit03_association.py` | Apriori, rule generation, FP-tree and FP-growth, DHP, distance metrics |
-| `unit04_classification.py` | kNN, Naïve Bayes, entropy/gain/Gini, ID3 tree, random forest, SVM, rules, metrics, regression |
-| `unit05_clustering.py` | k-means, PAM, single/complete/average linkage, DBSCAN, STING, BIRCH |
-| `unit06_text_time_stream_graph.py` | TF-IDF, moving average, trend line, autocorrelation, lossy counting, centralities |
-| `unit07_web_mining.py` | PageRank, HITS |
-| `unit08_big_data.py` | HDFS blocks, MapReduce word count |
-| `pyq_numericals.py` | every numerical from the past papers |
-
 ## 📖 Reference books (from the syllabus)
 
 - Jiawei Han, Micheline Kamber (and Jian Pei), *Data Mining: Concepts and Techniques*.
@@ -75,3 +51,14 @@ Classic textbook data sets (the 9-transaction AllElectronics database, the 14-da
 
 - This repository is **private** and meant for students of this course only. Please do not re-upload it publicly.
 - Found a mistake? Tell your teacher; the matching script makes it easy to check and fix.
+
+## For the teacher
+
+The `checks/` folder holds the answer-checking scripts (plain Python, no extra libraries) and the website builder. Students do not need it.
+
+```bash
+python checks/run_all.py          # recomputes every numerical answer: should print 9/9 scripts passed
+python checks/pyq_numericals.py   # prints the full working of every past-paper numerical
+python -m pip install markdown
+python checks/build_site.py       # rebuilds site/index.html after you edit any .md file
+```

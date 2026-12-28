@@ -4,7 +4,7 @@
 >
 > **Exam weight:** short questions — 5 Vs, HDFS architecture, MapReduce word count, Hadoop vs Spark.
 
-Numbers are recomputed by [`scripts/unit08_big_data.py`](../../scripts/unit08_big_data.py).
+Every number here was recomputed and checked by computer.
 
 ---
 

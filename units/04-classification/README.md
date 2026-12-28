@@ -4,7 +4,7 @@
 >
 > **Exam weight:** a decision-tree (entropy / information gain) or Naïve Bayes numerical is very likely. Short questions on SVM, kNN and evaluation measures are common.
 
-All numbers are recomputed by [`scripts/unit04_classification.py`](../../scripts/unit04_classification.py).
+Every number here was recomputed and checked by computer.
 
 ---
 

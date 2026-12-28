@@ -2,7 +2,7 @@
 import subprocess, sys, pathlib
 
 here = pathlib.Path(__file__).parent
-scripts = sorted(p for p in here.glob("*.py") if p.name not in ("dmlib.py", "run_all.py"))
+scripts = sorted(p for p in here.glob("*.py") if p.name not in ("dmlib.py", "run_all.py", "build_site.py"))
 failed = 0
 for s in scripts:
     res = subprocess.run([sys.executable, str(s)], cwd=here, capture_output=True, text=True)

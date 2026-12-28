@@ -1,6 +1,6 @@
 # Unit 8 — Practice questions with solutions
 
-Checked by [`scripts/unit08_big_data.py`](../../scripts/unit08_big_data.py). This module is new in the CS505 syllabus, so the older past papers have no questions on it; all questions here are practice questions.
+Every number here was recomputed and checked by computer. This module is new in the CS505 syllabus, so the older past papers have no questions on it; all questions here are practice questions.
 
 ## A. Multiple choice
 

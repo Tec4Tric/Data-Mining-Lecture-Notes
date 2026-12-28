@@ -4,7 +4,7 @@
 >
 > **Exam weight:** a k-means or k-medoids numerical is very common; CLARA vs CLARANS and DBSCAN are frequent short questions.
 
-All numbers are recomputed by [`scripts/unit05_clustering.py`](../../scripts/unit05_clustering.py).
+Every number here was recomputed and checked by computer.
 
 ---
 

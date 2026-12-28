@@ -89,7 +89,7 @@ Transactions as item lists: T1 {A1, A5, A6, A8}, T2 {A2, A4, A8}, T3 {A4, A5, A7
 
 **All frequent itemsets (19):** 8 single items + 10 pairs + {A2, A4, A8}.
 Maximal frequent itemsets: {A2,A4,A8}, {A1,A5}, {A2,A3}, {A2,A6}, {A5,A6}, {A5,A7}, {A6,A7}, {A6,A8}.
-Verified by [`scripts/pyq_numericals.py`](../scripts/pyq_numericals.py).
+*Answer checked by computer.*
 
 ### Q11. (a) Similarity metrics in clustering; why categorical data is hard (6). (b) Two clusters of ten points, distance |xᵢ − xⱼ| + |yᵢ − yⱼ| (9)
 
@@ -119,7 +119,7 @@ Total cost = (3 + 4 + 4) + (3 + 1 + 1 + 2 + 2) = **20**.
 **Final clusters:** **{X1, X2, X3, X4}** and **{X5, X6, X7, X8, X9, X10}**, medoids X1 and X8, total cost 18. (X3 or X4 as the first medoid also gives cost 18 — a tie; the clusters are the same.)
 
 *Alternative using k-means* with Manhattan distance and initial centroids X2, X8: iteration 1 gives the same two clusters with centroids (3, 6.25) and (6.83, 4); iteration 2 changes nothing → same final clusters.
-Verified by [`scripts/pyq_numericals.py`](../scripts/pyq_numericals.py).
+*Answer checked by computer.*
 
 ### Q12. (a) Clustering vs classification (3). (b) BIRCH, ROCK, CURE (6). (c) Bin-mean smoothing of ages, depth 3 (6)
 
@@ -169,4 +169,4 @@ SUCH THAT R1.price < 100 AND R1.shelf <= 1.25 * MIN(R0.shelf)
 
 - New clusters C1 = {X1, X2, X3}, C2 = {X4, X5}; centroids **(0.5, 0.67)** and **(5, 1)**.
 - Reassigning again changes nothing → **converged**. Final E² = 4.17 + 2 = **6.17** (down from 27.46).
-Verified by [`scripts/pyq_numericals.py`](../scripts/pyq_numericals.py).
+*Answer checked by computer.*

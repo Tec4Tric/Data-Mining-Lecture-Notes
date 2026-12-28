@@ -98,4 +98,4 @@ With the misprinted SS₁ = 18 the same formula gives $(54 + 28 - 96)/6 < 0$, co
 ## Q11. Short notes (any 3)
 (a) MOLAP — [Unit 1 questions C-Q3](../units/01-introduction/questions.md#c-long-answer-15-marks). (b) Data warehouse — [Unit 1 §1.7](../units/01-introduction/README.md#17-introduction-to-data-warehousing). (c) ROCK vs CACTUS: ROCK clusters categorical data hierarchically using *links* (common neighbours); CACTUS clusters categorical data by summarising attribute-value co-occurrence counts in a few scans and growing cluster projections — faster than ROCK on large data. (d) GSP vs SPADE — [Unit 6 questions Q3](../units/06-text-time-series-stream-graph/questions.md#b-short-answer). (e) Decision-tree construction with presorting (SLIQ/SPRINT): numeric attributes are sorted once into attribute lists at the start, so the best split point for every node is found in one linear scan instead of re-sorting at each node — this makes tree induction scalable to data that does not fit in memory.
 
-All numericals verified by [`scripts/pyq_numericals.py`](../scripts/pyq_numericals.py).
+*Answer checked by computer.*

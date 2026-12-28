@@ -36,7 +36,7 @@ The old papers lean more on data warehousing; CS505 puts more weight on mining a
 
 ### Not included — please add if you have them
 
-Recent **PEC-IT602B** papers (2022-23, 2023-24 and later) are listed on makaut.com and paper.erudition.co.in, but those sites do not allow automated reading, so they could not be checked here. If you have these PDFs, add them to this folder and solve them in the same format (the solution scripts in [`scripts/`](../scripts) can be reused).
+Recent **PEC-IT602B** papers (2022-23, 2023-24 and later) are listed on makaut.com and paper.erudition.co.in, but those sites do not allow automated reading, so they could not be checked here. If you have these PDFs, add them to this folder and solve them in the same format (the answer-checking scripts in the `checks/` folder can be reused).
 
 ## Sources
 
@@ -48,7 +48,7 @@ Recent **PEC-IT602B** papers (2022-23, 2023-24 and later) are listed on makaut.c
 - WBUT IT-802A 2010: <https://www.studocu.com/in/document/maulana-abul-kalam-azad-university-of-technology/data-warehousing-and-data-mining/data-warehousing-and-data-mining-pyq-2010-full-marks-70/129041762>
 - WBUT IT-802A 2009: <https://www.studocu.com/in/document/maulana-abul-kalam-azad-university-of-technology/data-warehousing-and-data-mining/data-warehousing-data-mining-it-sem-8-pyq-april-2009/129041764>
 
-Question wording in these pages is a close paraphrase of the printed papers; options, data tables and marks are reproduced as printed. All numerical answers are recomputed in [`scripts/pyq_numericals.py`](../scripts/pyq_numericals.py).
+Question wording in these pages is a close paraphrase of the printed papers; options, data tables and marks are reproduced as printed. All numerical answers were recomputed and checked by computer.
 
 ## How to write PYQ answers in the exam
 

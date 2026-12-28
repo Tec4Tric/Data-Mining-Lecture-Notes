@@ -1,6 +1,6 @@
 # Unit 2 — Practice questions with solutions
 
-Numbers are checked by [`scripts/unit02_preprocessing.py`](../../scripts/unit02_preprocessing.py). **[PYQ]** = from a real past paper.
+Every number here was recomputed and checked by computer. **[PYQ]** = from a real past paper.
 
 ## A. Multiple choice
 

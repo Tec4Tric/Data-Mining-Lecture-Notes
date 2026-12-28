@@ -1,6 +1,6 @@
 # Unit 6 — Practice questions with solutions
 
-Checked by [`scripts/unit06_text_time_stream_graph.py`](../../scripts/unit06_text_time_stream_graph.py). **[PYQ]** = from a real past paper.
+Every number here was recomputed and checked by computer. **[PYQ]** = from a real past paper.
 
 ## A. Multiple choice
 

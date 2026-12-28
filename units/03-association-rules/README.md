@@ -4,7 +4,7 @@
 >
 > **Exam weight:** an Apriori numerical (find frequent itemsets and strong rules) is in almost every long-answer section. FP-tree construction is the next most common.
 
-Every table on this page is printed by [`scripts/unit03_association.py`](../../scripts/unit03_association.py).
+Every number here was recomputed and checked by computer.
 
 ---
 

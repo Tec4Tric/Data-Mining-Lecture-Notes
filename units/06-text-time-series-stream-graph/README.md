@@ -4,7 +4,7 @@
 >
 > **Exam weight:** mostly short notes and definitions (text mining, time series, stream characteristics, social network analysis), sometimes a TF-IDF or moving-average numerical.
 
-Numbers are recomputed by [`scripts/unit06_text_time_stream_graph.py`](../../scripts/unit06_text_time_stream_graph.py).
+Every number here was recomputed and checked by computer.
 
 ---
 

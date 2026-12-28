@@ -1,6 +1,6 @@
 # Unit 3 — Practice questions with solutions
 
-Checked by [`scripts/unit03_association.py`](../../scripts/unit03_association.py) and [`scripts/pyq_numericals.py`](../../scripts/pyq_numericals.py). **[PYQ]** = from a real past paper.
+Every number here was recomputed and checked by computer. **[PYQ]** = from a real past paper.
 
 ## A. Multiple choice
 

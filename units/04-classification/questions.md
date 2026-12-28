@@ -1,6 +1,6 @@
 # Unit 4 — Practice questions with solutions
 
-Checked by [`scripts/unit04_classification.py`](../../scripts/unit04_classification.py). **[PYQ]** = from a real past paper.
+Every number here was recomputed and checked by computer. **[PYQ]** = from a real past paper.
 
 ## A. Multiple choice
 

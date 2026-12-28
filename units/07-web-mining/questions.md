@@ -1,6 +1,6 @@
 # Unit 7 — Practice questions with solutions
 
-Checked by [`scripts/unit07_web_mining.py`](../../scripts/unit07_web_mining.py). **[PYQ]** = from a real past paper.
+Every number here was recomputed and checked by computer. **[PYQ]** = from a real past paper.
 
 ## A. Multiple choice
 

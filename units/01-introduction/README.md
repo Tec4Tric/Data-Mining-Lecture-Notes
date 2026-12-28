@@ -208,7 +208,7 @@ Sales (₹ thousand) for quarters Q1–Q2, cities Kolkata, Durgapur and items Ph
 - *Dice (Q1 or Q2) and Kolkata and Phone:* {60, 70}.
 - *Roll-up over time and item, by city:* Kolkata = **220**, Durgapur = 110.
 
-Checked by [`scripts/unit01_intro_warehouse.py`](../../scripts/unit01_intro_warehouse.py).
+Every number here was recomputed and checked by computer.
 
 **Exam-style question (WBUT 2010):** "Starting with base cuboid [day, item, branch], which OLAP operations list the total sales of each branch in 2008?" → *Roll-up* time from day to year, *slice* year = 2008, and *roll-up* (remove) the item dimension, leaving sales by branch.
 

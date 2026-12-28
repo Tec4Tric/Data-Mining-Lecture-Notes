@@ -4,7 +4,7 @@
 >
 > **Exam weight:** "types of web mining" is a near-certain short question; PageRank/HITS concepts or a small numerical are common.
 
-Numbers are recomputed by [`scripts/unit07_web_mining.py`](../../scripts/unit07_web_mining.py).
+Every number here was recomputed and checked by computer.
 
 ---
 

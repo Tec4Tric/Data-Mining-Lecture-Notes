@@ -4,7 +4,7 @@
 >
 > **Exam weight:** numericals on mean/median/mode/quartiles, min-max and z-score, and binning appear very often.
 
-All numbers on this page are recomputed by [`scripts/unit02_preprocessing.py`](../../scripts/unit02_preprocessing.py).
+Every number here was recomputed and checked by computer.
 
 ---
 

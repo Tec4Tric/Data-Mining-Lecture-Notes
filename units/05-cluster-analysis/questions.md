@@ -1,6 +1,6 @@
 # Unit 5 — Practice questions with solutions
 
-Checked by [`scripts/unit05_clustering.py`](../../scripts/unit05_clustering.py) and [`scripts/pyq_numericals.py`](../../scripts/pyq_numericals.py). **[PYQ]** = from a real past paper.
+Every number here was recomputed and checked by computer. **[PYQ]** = from a real past paper.
 
 ## A. Multiple choice
 
