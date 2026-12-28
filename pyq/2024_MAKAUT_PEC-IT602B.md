@@ -1,7 +1,9 @@
 # MAKAUT — PEC-IT602B Data Warehousing and Data Mining, 2024
 
 **Paper:** B.Tech CSE / IT, Semester 6, PEC-IT602B (the current MAKAUT code for this subject) · UPID 006584 · Full marks 70 · Time 3 hours
+
 **University:** Maulana Abul Kalam Azad University of Technology, West Bengal (university end-semester paper)
+
 **Source:** a student upload on Studocu (see [pyq/README.md](README.md#sources)). The questions below are as they appear on that page.
 
 **What the source does not show:** the marks for each question (the margin figures are not visible), so the group totals below follow the standard MAKAUT 70-mark pattern (10 × 1 + 3 × 5 + 3 × 15). Three items are damaged in the source and are marked where they occur. This paper has **no numericals**; it is all theory.
